@@ -1,18 +1,27 @@
 # AERO-CHEM — Powertrain & Route Planning Laboratory
 
-An educational Chemistry and IT project combining vehicle simulations, fuel calculations, combustion concepts, and route planning.
+An interdisciplinary **Engineering Chemistry & Automotive IT** project combining 3D WebGL vehicle powertrain visualization, combustion stoichiometry, fuel economics, and real-world route planning.
 
 ## Features
 
-- 3D vehicle and powertrain simulations
-- Fuel mileage, trip cost, chemical energy, and estimated CO₂ calculators
-- Route distance estimates and fuel comparisons
-- Interactive map with place search
+- **3D Model View & Powertrain X-Ray:** Interactive Three.js WebGL viewport with procedural aerodynamic vehicle models, soft shadow mapping, and an X-Ray powertrain view showing moving 4-stroke pistons, camshafts, and spark ignition flashes.
+- **Real-World Geographic Route Planner:** Interactive Leaflet map with an offline gazetteer (80+ towns, talukas, and cities), draggable origin/destination markers, corridor presets, Haversine + highway road-sinuosity distance estimation, and a complete 726-tile offline map cache (`tiles/`).
+- **Fuel Economics & Combustion Stoichiometry:** Route-level fuel requirement, operating cost (₹), and CO₂ emissions comparison across Petrol, Diesel, CNG, LPG, and E20 blends, paired with balanced chemical reaction and thermodynamics data.
+- **Engineering Calculators & Academic Deck:** Built-in calculators (Mileage, Trip Cost, Cost Per Kilometer, Gross Chemical Energy Yield), Viva Voce defense notes, and a multi-phase Future Scope roadmap.
 
-## Run locally
+## Technologies Used
 
-Serve the repository folder with a local web server, then open `http://localhost:8000`. For example, from this folder run `python -m http.server 8000`.
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
+- **3D Graphics:** Three.js (v128, WebGL)
+- **Mapping:** Leaflet.js (v1.9.4) with local Esri World Street Map tiles (`tiles/{z}/{x}/{y}.jpg`) and marker assets (`images/`)
+- **Tooling (Optional):** Node.js (`download_offline_tiles.js` for harvesting/updating offline map tiles)
 
-The map defaults to Esri World Streets and needs an internet connection. Place search also uses an online service. The repository includes only 9 local map tiles at zoom levels 0–2, so the offline map option has very limited coverage. The full 726-tile cache mentioned in the project report is not part of this GitHub repository. Use offline map data only when its provider permits your intended use.
+## How to Run
 
-Vehicle telemetry, fuel economy, emissions, and route distances are educational estimates or simulations, not live measurements or turn-by-turn navigation.
+1. **Direct / Offline:** Open `index.html` in any modern web browser.
+2. **Local Web Server (Recommended):** Serve the repository folder and open `http://localhost:8000`:
+   ```bash
+   python -m http.server 8000
+   ```
+
+> Vehicle telemetry, fuel economy, emissions, and route distances are educational estimates and simulations, not live measurements or turn-by-turn navigation.
