@@ -1,50 +1,18 @@
-**AERO-CHEM – Powertrain & Route Planning Laboratory**
+# AERO-CHEM — Powertrain & Route Planning Laboratory
 
-• An interactive Chemistry and Information Technology project focused on fuel analysis, vehicle simulation, combustion chemistry and route planning.
+An educational Chemistry and IT project combining vehicle simulations, fuel calculations, combustion concepts, and route planning.
 
-🚗 Project Features
+## Features
 
-- Interactive 3D car and bike models
-- X-Ray Powertrain View
-- Four-stroke engine animation
-- 3D Vehicle Simulation (1, 2 and 4 vehicles)
-- Trip Mode and Budget Mode
-- Interactive Map and Route Planning
-- Fuel Efficiency and Performance Comparison
-- Chemical Energy Yield Calculator
-- Dynamic Mileage Calculator
-- Cost Per Kilometer Calculator
-- CO₂ Emission Estimation
+- 3D vehicle and powertrain simulations
+- Fuel mileage, trip cost, chemical energy, and estimated CO₂ calculators
+- Route distance estimates and fuel comparisons
+- Interactive map with place search
 
-🛠️ Technologies Used
+## Run locally
 
-- HTML5
-- CSS3
-- JavaScript
-- Three.js
-- WebGL
-- Leaflet.js
+Serve the repository folder with a local web server, then open `http://localhost:8000`. For example, from this folder run `python -m http.server 8000`.
 
-🎯 Project Objective
+The map defaults to Esri World Streets and needs an internet connection. Place search also uses an online service. The repository includes only 9 local map tiles at zoom levels 0–2, so the offline map option has very limited coverage. The full 726-tile cache mentioned in the project report is not part of this GitHub repository. Use offline map data only when its provider permits your intended use.
 
-To connect Engineering Chemistry with Information Technology by analysing fuel properties, combustion, energy consumption, vehicle performance, trip costs and environmental impact.
-
-👨‍💻 Project Information
-
-Project: AERO-CHEM – Powertrain & Route Planning Laboratory
-
-Domain: Engineering Chemistry + Information Technology
-
-Developed as: First-Year Engineering Academic Project
-
-🔮 Future Scope
-
-- Real-time vehicle data integration
-- Hydrogen and fuel-cell analysis
-- AI-based fuel consumption prediction
-- 3D terrain and road gradient analysis
-- Advanced emission and carbon reporting
-
----
-
-Note: Vehicle telemetry and several calculations are simulated or estimated for educational purposes.
+Vehicle telemetry, fuel economy, emissions, and route distances are educational estimates or simulations, not live measurements or turn-by-turn navigation.
