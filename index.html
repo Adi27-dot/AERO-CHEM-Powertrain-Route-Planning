@@ -821,7 +821,7 @@
 
     <div class="telemetry-pills">
       <div class="pill"><span class="pill-dot"></span> Three.js WebGL (r128)</div>
-      <div class="pill"><span class="pill-dot" style="background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan);"></span> Unrestricted Esri & CARTO Maps (No API Key)</div>
+      <div class="pill"><span class="pill-dot" style="background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan);"></span> Esri Online Maps • Limited Offline Cache</div>
       <button class="theme-toggle-btn" id="themeBtn" title="Toggle Theme">
         <span id="themeLabel">Light Mode</span>
       </button>
@@ -1075,9 +1075,9 @@
           </div>
 
           <!-- Map Style & Offline Mode Switcher -->
-          <select class="map-layer-select" id="mapLayerSelect" title="Select Map Style (Offline Local Disk / Online High-Res)">
-            <option value="offline_streets" selected>Map Style: Offline Embedded Cartography (100% Offline / Local Disk)</option>
-            <option value="esri_streets">Map Style: Esri World Streets (Online High Detail)</option>
+          <select class="map-layer-select" id="mapLayerSelect" title="Select an online map or the limited local tile cache">
+            <option value="offline_streets">Map Style: Offline Cache (limited zoom 0-2 tiles)</option>
+            <option value="esri_streets" selected>Map Style: Esri World Streets (Online)</option>
             <option value="esri_satellite">Map Style: Esri World Satellite Imagery (Online)</option>
           </select>
         </div>
@@ -1348,7 +1348,7 @@
 
   <footer class="system-footer">
     <div>AERO-CHEM Integrated Powertrain & Combustion Laboratory • Engineering Chemistry + IT Mini Project</div>
-    <div>Unrestricted Tile Core: Esri World Maps & CARTO • Zero-API Geographic Routing • Three.js WebGL</div>
+    <div>Esri Online Map Layers • Limited Offline Cache • Three.js WebGL</div>
   </footer>
 
   <!-- Local Offline Three.js Library -->
@@ -1530,13 +1530,13 @@
       { name: "Niphad", sub: "Grape Bowl, Nashik, Maharashtra", lat: 20.0833, lon: 74.1167 }
     ];
 
-    /* Leaflet Tile Layer Sources: 100% Offline Local Disk + Online Fallbacks (No API Key Required) */
+    /* Tile sources: limited local cache and online Esri map layers. */
     const TILE_PROVIDERS = {
       offline_streets: {
         url: './tiles/{z}/{x}/{y}.jpg',
-        attribution: 'Offline Cartography &copy; Local Disk (Zero-Network / No API Key)',
+        attribution: 'Cached map tiles &copy; Esri (limited local coverage)',
         minZoom: 0,
-        maxNativeZoom: 12,
+        maxNativeZoom: 2,
         maxZoom: 18
       },
       esri_streets: {
@@ -1576,7 +1576,7 @@
       routeOrigin: { lat: 18.9220, lon: 72.8347, name: "Mumbai (Fort / Colaba)" },
       routeDest:   { lat: 18.5204, lon: 73.8567, name: "Pune City" },
       routeDistanceKm: 148.5,
-      currentTileLayerKey: 'offline_streets'
+      currentTileLayerKey: 'esri_streets'
     };
 
     const KEYS = ['A', 'B', 'C', 'D'];
@@ -2368,7 +2368,7 @@
         attributionControl: false
       });
 
-      // Set Unrestricted Tile Layer (Default: Esri World Street Map)
+      // Set the default online street map.
       setTileLayer(STATE.currentTileLayerKey);
 
       $('#mapLayerSelect').onchange = e => {
