@@ -1,8 +1,11 @@
 # Comprehensive Project Report: Advanced Powertrain, Combustion & Real-World Route Planning Lab (AERO-CHEM)
 **Domain:** Interdisciplinary Engineering Chemistry & Automotive Information Technology (EC + IT)  
 **Location:** [EC Project Folder](file:///d:/Ashish%20nagare(chem)/EC)  
-**System Status:** Production Build • 100% Offline Standalone • Zero-API Geographic Routing • 3D Physics Engine  
+**System Status:** Educational prototype • Online map by default • Limited offline tile cache • Simulated vehicle telemetry  
 **Updated:** November 2026  
+
+> **Repository status note (December 2026):** This report describes the full local project folder in EC.zip, which contains 726 map tiles. The GitHub repository currently contains 9 JPEG tiles (zoom levels 0–2), so its offline map coverage is limited. The app now defaults to online Esri streets; map tiles and Photon place search need an internet connection. Offline map coverage described below applies to the ZIP folder only, not the GitHub checkout.
+
 
 ---
 
