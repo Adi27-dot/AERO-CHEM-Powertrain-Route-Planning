@@ -1,20 +1,51 @@
 # 🚗 AERO-CHEM — Powertrain & Route Planning Laboratory
 
-An interdisciplinary **Engineering Chemistry & Automotive IT** project integrating 3D vehicle powertrain visualization, combustion stoichiometry, fuel economics, engineering calculations, and geographic route planning in an interactive web-based application.
+An interdisciplinary **Engineering Chemistry & Automotive IT** project integrating 3D vehicle powertrain visualization, combustion stoichiometry, fuel economics, engineering calculations, and geographic route planning in an interactive web application.
+
+<p align="center">
+  <a href="https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/">
+    <img src="https://img.shields.io/badge/🌐_LIVE_DEMO-Open_Website-success?style=for-the-badge" alt="Open Live Website">
+  </a>
+  <a href="https://github.com/Adi27-dot/AERO-CHEM-Powertrain-Route-Planning">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
+  </a>
+</p>
+
+---
+
+## 📑 Table of Contents
+
+- [🌐 Live Website](#-live-website)
+- [✨ Features](#-features)
+- [💻 Technologies & Project Materials](#-technologies--project-materials)
+- [🚀 How to Run](#-how-to-run)
+- [⚠️ Limitations](#️-important-notes--limitations)
+- [📜 Map Data & Licensing](#-map-data--licensing-notice)
+- [🎓 Project Information](#-project-information)
+
+---
+
+## 🌐 Live Website
+
+### Experience AERO-CHEM directly in your browser!
+
+**[🚀 OPEN AERO-CHEM LIVE WEBSITE](https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/)**
+
+No installation is required to explore the hosted application.
 
 ---
 
 ## ✨ Features
 
-- **⚙️ 3D Vehicle Model & Powertrain Visualization:** Interactive Three.js WebGL viewport featuring procedural car and motorcycle models, animated vehicle components, and an X-Ray powertrain view. Demonstrates four-stroke engine operation through animated pistons and ignition effects.
+- **⚙️ 3D Vehicle Model & Powertrain Visualization:** Interactive Three.js WebGL viewport featuring procedural car and motorcycle models, animated components, and an X-Ray powertrain view demonstrating four-stroke engine operation.
 
-- **🗺️ Geographic Route Planner:** Leaflet-based interactive map supporting origin and destination selection, draggable markers, route corridor presets, and distance estimation using the Haversine formula with road-sinuosity factors. Includes an embedded offline gazetteer containing 80+ local places.
+- **🗺️ Geographic Route Planner:** Leaflet-based interactive map supporting origin and destination selection, draggable markers, route presets, and distance estimation using the Haversine formula with road-sinuosity factors. Includes an embedded offline gazetteer containing 80+ local places.
 
-- **📍 Hybrid Offline & Online Maps:** Includes an existing local cache of 726 JPEG map tiles covering zoom levels 0–12, with regional coverage limitations. Online Esri Streets and Satellite map layers provide extended geographic coverage up to zoom level 19.
+- **📍 Hybrid Offline & Online Maps:** Existing local cache of 726 JPEG map tiles covering zoom levels 0–12, with regional coverage limitations. Online Esri Streets and Satellite layers provide extended geographic coverage up to zoom level 19.
 
-- **⛽ Fuel Economics & Combustion Analysis:** Estimates fuel requirements, trip operating costs (₹), and CO₂ emissions for Petrol, Diesel, CNG, LPG, and E20 fuel options. Includes balanced chemical reactions and related thermodynamic information.
+- **⛽ Fuel Economics & Combustion Analysis:** Estimates fuel requirements, operating costs (₹), and CO₂ emissions for Petrol, Diesel, CNG, LPG, and E20 fuel options. Includes balanced chemical reactions and thermodynamic information.
 
-- **🧮 Engineering Calculators:** Provides calculators for mileage, trip cost, cost per kilometre, and gross chemical energy yield.
+- **🧮 Engineering Calculators:** Includes mileage, trip cost, cost per kilometre, and gross chemical energy yield calculators.
 
 - **📚 Academic Resources:** Includes project explanations, Viva Voce preparation material, and a multi-phase Future Scope roadmap.
 
@@ -41,23 +72,24 @@ No physical hardware, sensors, microcontrollers, or vehicle diagnostic devices a
 
 ## 🚀 How to Run
 
-### Option 1: Direct Execution
-1. Locate `index.html` in the project folder.
-2. Open it using a modern web browser.
+### Option 1: Live Website
 
-> ⚠️ Some browser restrictions may affect local map assets or application functionality when using the `file://` protocol.
+Open the hosted application:
 
-### Option 2: Local Web Server (Recommended)
+**[🌐 AERO-CHEM Live Demo](https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/)**
 
-1. Ensure Python is installed.
-2. Open a terminal in the project root directory.
-3. Execute:
+### Option 2: Run Locally
+
+1. Clone or download the repository.
+2. Open the project folder in a terminal.
+3. Ensure Python is installed.
+4. Execute:
 
    ```bash
    python -m http.server 8000
    ```
 
-4. Open your browser and visit:
+5. Open your browser and visit:
 
    ```text
    http://localhost:8000
