@@ -2094,6 +2094,9 @@
         const co2Kg = fuelConsumed * v.f.co2_factor;
         const co2GperKm = (v.f.co2_factor / v.mileage) * 1000;
         const energyMj = fuelConsumed * v.f.cv;
+        const reportingMultiplier = STATE.mode === 'trip' ? trips : 1;
+        const totalCo2Kg = co2Kg * reportingMultiplier;
+        const totalEnergyMj = energyMj * reportingMultiplier;
 
         return {
           cpk,
@@ -2102,8 +2105,10 @@
           tripCost,
           totalCost,
           co2Kg,
+          totalCo2Kg,
           co2GperKm,
-          energyMj
+          energyMj,
+          totalEnergyMj
         };
       });
 
@@ -2935,12 +2940,12 @@
         { label: 'Cost Per Kilometer (CPK)', 
           fmt: i => `₹ ${metrics[i].cpk.toFixed(2)} / km`,
           bestIdx: getMinIdx(metrics.map(m=>m.cpk)) },
-        { label: 'Gross Chemical Heat Released', 
-          fmt: i => `${metrics[i].energyMj.toFixed(1)} MJ`,
+        { label: 'Total Chemical Energy Released', 
+          fmt: i => `${metrics[i].totalEnergyMj.toFixed(1)} MJ`,
           bestIdx: null },
-        { label: 'Carbon Dioxide Emitted (CO₂)', 
-          fmt: i => `${metrics[i].co2Kg.toFixed(2)} kg`,
-          bestIdx: getMinIdx(metrics.map(m=>m.co2Kg)) },
+        { label: 'Total Carbon Dioxide Emitted (CO₂)', 
+          fmt: i => `${metrics[i].totalCo2Kg.toFixed(2)} kg`,
+          bestIdx: getMinIdx(metrics.map(m=>m.totalCo2Kg)) },
         { label: 'Specific Carbon Footprint', 
           fmt: i => `${metrics[i].co2GperKm.toFixed(1)} g CO₂/km`,
           bestIdx: getMinIdx(metrics.map(m=>m.co2GperKm)) },
