@@ -1615,6 +1615,7 @@
        3. HIGH-FIDELITY 3D SCENE & ENGINE ARCHITECTURE (THREE.JS)
        ========================================================================= */
     let renderer, scene, camera;
+    let stageResizeObserver = null;
     const stageEl = $('#canvas-mount');
     const vehicleMeshes = [null, null, null, null];
     const exhaustPuffs = [[], [], [], []];
@@ -1636,6 +1637,7 @@
     function init3D() {
       if (!window.THREE) {
         console.error("Three.js r128 library is not available.");
+        stageEl.innerHTML = '<div class="viva-card" role="status">3D preview is unavailable because the rendering library could not be loaded. Fuel and chemistry calculations remain available.</div>';
         return;
       }
 
@@ -1681,7 +1683,12 @@
       buildExhaustParticlePool();
 
       window.addEventListener('resize', onStageResize);
+      if ('ResizeObserver' in window) {
+        stageResizeObserver = new ResizeObserver(onStageResize);
+        stageResizeObserver.observe(stageEl);
+      }
       setupMouseOrbit();
+      onStageResize();
     }
 
     function onStageResize() {
