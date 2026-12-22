@@ -2329,6 +2329,8 @@
         try {
           initLeafletMap();
           isLeafletActive = true;
+          // Re-sync after activating Leaflet so the initial route polyline is added to the map.
+          syncMapMarkers();
         } catch(e) {
           console.warn("Leaflet map initialization failed, falling back to Canvas vector map:", e);
           initCanvasMap();
