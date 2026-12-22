@@ -2283,8 +2283,9 @@
       const v = STATE.vehicles[i];
       const m = STATE.metrics[i];
       const fuelUsed = vehKm / v.mileage;
-      const cost = fuelUsed * v.price * (STATE.mode === 'trip' ? STATE.tripsPerMonth : 1);
-      const co2 = fuelUsed * v.f.co2_factor;
+      const reportingMultiplier = STATE.mode === 'trip' ? STATE.tripsPerMonth : 1;
+      const cost = fuelUsed * v.price * reportingMultiplier;
+      const co2 = fuelUsed * v.f.co2_factor * reportingMultiplier;
 
       card.querySelector('.val-dist').textContent = vehKm.toFixed(1) + ' km';
       card.querySelector('.val-cost').textContent = '₹ ' + cost.toFixed(1);
