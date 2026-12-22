@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">AERO-CHEM logo</title>
+  <desc id="desc">A cyan and blue engineering emblem combining a stylized vehicle, molecular nodes, and a powertrain rotor.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101b2a"/>
+      <stop offset="1" stop-color="#070a0e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="1" stop-color="#176bff"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="296" height="296" rx="58" fill="url(#bg)" stroke="#25415b" stroke-width="5"/>
+  <circle cx="160" cy="137" r="82" fill="none" stroke="#1d3b55" stroke-width="8"/>
+  <path d="M94 159h132l-12-38a15 15 0 0 0-14-10h-80a15 15 0 0 0-14 10z" fill="none" stroke="url(#accent)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M110 159l-8 26h116l-8-26M126 111l13-25h42l13 25" fill="none" stroke="#00d2ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="124" cy="184" r="13" fill="#0b111b" stroke="#00d2ff" stroke-width="8"/>
+  <circle cx="196" cy="184" r="13" fill="#0b111b" stroke="#00d2ff" stroke-width="8"/>
+  <path d="M160 46v22m-11-11h22M65 111l19 11m-19 11 19-11m171-11-19 11m19 11-19-11" stroke="#ffaa00" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#ffaa00"><circle cx="160" cy="46" r="7"/><circle cx="65" cy="111" r="7"/><circle cx="255" cy="111" r="7"/></g>
+  <text x="160" y="250" text-anchor="middle" fill="#e6f7ff" font-family="Arial,sans-serif" font-size="31" font-weight="800" letter-spacing="3">AERO</text>
+  <text x="160" y="281" text-anchor="middle" fill="#00d2ff" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="7">CHEM</text>
+</svg>
