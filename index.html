@@ -1639,7 +1639,16 @@
         return;
       }
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      } catch (error) {
+        console.warn("3D rendering is unavailable in this browser or device:", error);
+        stageEl.innerHTML = '<div class="viva-card" role="status">3D preview is unavailable because WebGL could not be initialized. The fuel and chemistry calculations remain available.</div>';
+        renderer = null;
+        scene = null;
+        camera = null;
+        return;
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(stageEl.clientWidth, stageEl.clientHeight);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -2041,6 +2050,7 @@
     let leadRpm = 1200;
 
     function deployFleet() {
+      if (!scene || !window.THREE) return;
       vehicleMeshes.forEach((meshObj, i) => {
         if (meshObj) {
           scene.remove(meshObj.group);
