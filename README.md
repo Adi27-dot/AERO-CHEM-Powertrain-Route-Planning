@@ -1,83 +1,136 @@
-# 🚗 AERO-CHEM — Powertrain & Route Planning Laboratory
+<div align="center">
 
-An interdisciplinary **Engineering Chemistry + Information Technology** project combining 3D vehicle/powertrain visualization, fuel economics, combustion analysis, engineering calculators and geographic route estimation in an interactive browser application.
+<img src="./logo.svg" alt="AERO-CHEM logo" width="150" />
 
-<p align="center">
-  <a href="https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/">
-    <img src="https://img.shields.io/badge/🌐_LIVE_DEMO-Open_Website-success?style=for-the-badge" alt="Open live website">
-  </a>
-  <a href="https://github.com/Adi27-dot/AERO-CHEM-Powertrain-Route-Planning">
-    <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" alt="GitHub repository">
-  </a>
-</p>
+# AERO-CHEM
+### Powertrain & Route Planning Laboratory
+
+**An Interactive Engineering Chemistry × Information Technology Project**
+
+[![Live Demo](https://img.shields.io/badge/🌐_LIVE_DEMO-Launch_AERO--CHEM-00bcd4?style=for-the-badge)](https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/Adi27-dot/AERO-CHEM-Powertrain-Route-Planning)
+[![License](https://img.shields.io/badge/License-See_repository-64748b?style=for-the-badge)](./)
+
+*Explore vehicle systems, fuel behaviour, combustion calculations and route estimation — all in one browser-based engineering lab.*
+
+</div>
 
 ---
 
-## 🌐 Live application
+## 🧭 Project Overview
 
-**[Open AERO-CHEM](https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/)**
+AERO-CHEM brings together **automotive engineering concepts, engineering chemistry and web technologies** in an interactive educational application. It combines a 3D vehicle/powertrain visualization with fuel and combustion analysis, engineering calculators, and a geographic route-planning interface.
 
-## ✨ Features
+The application is designed for learning and demonstration. It does not connect to a physical vehicle or provide real-world vehicle diagnostics.
 
-- **3D vehicle and powertrain visualization:** Interactive Three.js WebGL scene with procedural vehicle models, animated powertrain elements, camera modes and an X-Ray view.
-- **Geographic route planner:** Leaflet map with selectable and draggable origin/destination markers, route presets and place search.
-- **Hybrid map sources:** Regional local tile cache plus online Esri street and satellite layers.
-- **Local and online place search:** Embedded local place dataset, with optional Photon geocoding when internet access is available.
-- **Fuel economics and combustion analysis:** Educational estimates for Petrol, Diesel, CNG, LPG and E20, including fuel use, cost, energy and CO₂ calculations.
-- **Engineering calculators:** Mileage, trip cost, cost per kilometre and gross chemical energy.
-- **Academic material:** Chemistry information cards and viva-voce learning content.
+## ✨ Key Features
 
-## 🧰 Technologies and repository assets
+| Module | What it offers |
+|---|---|
+| 🚗 **3D Vehicle Laboratory** | Interactive Three.js vehicle visualization, animated powertrain elements, camera modes and X-Ray view. |
+| 🗺️ **Route Planning** | Leaflet-based map, selectable origin and destination, draggable markers, route presets and place search. |
+| 🌍 **Hybrid Map Display** | Local tile cache for supported areas, with online Esri street and satellite layers. |
+| 🔎 **Place Search** | Curated local place data and optional online Photon geocoding. |
+| 🧪 **Fuel & Combustion Analysis** | Educational comparisons for Petrol, Diesel, CNG, LPG and E20. |
+| 📊 **Engineering Calculators** | Mileage, trip cost, cost per kilometre, energy and emissions estimates. |
+| 🎓 **Learning Resources** | Chemistry information cards and viva-voce learning content. |
 
-| Area | Technology / asset |
+## 🧰 Technology Stack
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript- ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=222" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Three.js-r128-black?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/Leaflet-1.9.4-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
+</p>
+
+| Layer | Tools / Resources |
 |---|---|
 | Frontend | HTML5, CSS3, Vanilla JavaScript (ES6+) |
-| 3D visualization | Three.js r128, WebGL |
-| Geographic mapping | Leaflet.js 1.9.4 |
+| 3D rendering | Three.js r128 and WebGL |
+| Mapping | Leaflet.js 1.9.4 |
 | Online map layers | Esri World Street Map and World Imagery |
-| Online geocoding | Photon |
-| Local map cache | 726 JPEG files under `tiles/{z}/{x}/{y}.jpg` |
-| Map UI assets | PNG files under `images/` |
+| Online place search | Photon geocoding |
 | Local libraries | `three.min.js`, `leaflet.js`, `leaflet.css` |
+| Map assets | `images/` and local `tiles/{z}/{x}/{y}.jpg` structure |
 
-## 🚀 Run locally
+## 🖥️ Run the Project Locally
 
-1. Clone or download this repository.
-2. Open a terminal in the project directory.
-3. Start a local static server:
+**Requirements:** A modern web browser and Python (for the simple local server).
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/Adi27-dot/AERO-CHEM-Powertrain-Route-Planning.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd AERO-CHEM-Powertrain-Route-Planning
+   ```
+
+3. Start a local server:
 
    ```bash
    python -m http.server 8000
    ```
 
-4. Open [http://localhost:8000](http://localhost:8000).
+4. Visit **http://localhost:8000** in your browser.
 
-A local server is recommended instead of opening `index.html` directly, because browser security restrictions can affect local asset loading.
+> 💡 Use a local server rather than opening `index.html` directly. Browser security restrictions can affect local asset loading when using a `file://` URL.
 
-## ⚠️ Important limitations
+## 📁 Repository Structure
 
-- This is an **educational browser simulation**, not a physical vehicle test bench or diagnostic tool. No real sensors, engine controller or vehicle are connected.
-- Vehicle telemetry is simulated. Fuel economy, costs, energy and emissions are estimates based on application assumptions and user-entered values.
-- The route line is a direct connection between the selected points. Distance is estimated using Haversine distance and an empirical road-sinuosity factor; it is **not road-network navigation**. Travel time uses an assumed average speed.
-- Offline map coverage is limited to the geographic areas and zoom levels represented by the 726 cached tiles. Coverage is not complete at every location or zoom.
-- Online Esri layers and Photon search require an internet connection.
-- Embedded place data is a curated sample and is not a complete authoritative geographic database.
+```text
+AERO-CHEM-Powertrain-Route-Planning/
+├── index.html             # Main browser application
+├── logo.svg               # Project identity / README logo
+├── README.md              # Project guide
+├── PROJECT_REPORT.md      # Detailed project report
+├── leaflet.js             # Local Leaflet library
+├── leaflet.css            # Local Leaflet styles
+├── three.min.js           # Local Three.js library
+├── images/                # Map control and marker assets
+└── tiles/                 # Regional offline map tile cache
+```
 
-## 🗺️ Map data and licensing
+## ⚠️ Scope & Important Limitations
 
-The repository contains Esri-sourced map tiles. Before further downloading, expanding, redistributing or publicly hosting this dataset, verify the applicable Esri terms and obtain any permissions required for the intended use. **Attribution alone should not be assumed to grant redistribution rights.** Any future replacement or expansion should use data whose licensing terms permit the intended use.
+- **Educational simulation:** This project is not a physical vehicle test bench, certified engineering instrument or diagnostic tool.
+- **Simulated telemetry:** Vehicle telemetry is generated by the application; no real sensors, ECU or vehicle are connected.
+- **Estimated calculations:** Fuel use, cost, energy and CO₂ outputs depend on application assumptions and user-entered values. They are educational estimates, not certified measurements.
+- **Route estimation:** The route line connects selected points directly. Distance is estimated using Haversine distance with an empirical road-sinuosity factor; it is not turn-by-turn road-network navigation. Travel time uses an assumed average speed.
+- **Offline coverage:** Cached map tiles cover only selected geographic areas and zoom levels. Offline coverage is not global or complete.
+- **Online services:** Esri online layers and Photon search need an internet connection.
+- **Place data:** Embedded local place data is a curated sample, not a complete authoritative geographic database.
 
-## 🎓 Project information
+## 🗺️ Map Data & Attribution
 
-| Detail | Description |
-|---|---|
-| Project | AERO-CHEM — Powertrain & Route Planning Laboratory |
-| Domains | Engineering Chemistry and Information Technology |
-| Platform | Browser-based web application |
-| Purpose | Educational engineering simulation and analysis |
+This repository includes Esri-sourced map tiles. Before downloading, expanding, redistributing or publicly hosting additional tiles, review the applicable Esri terms and confirm that the intended use is permitted. **Attribution by itself should not be treated as permission to redistribute map data.** Any future map-data replacement or expansion should use sources whose licensing terms allow the intended use.
 
-For architecture, limitations and validation guidance, see **[PROJECT_REPORT.md](PROJECT_REPORT.md)**.
+## 📚 Project Documentation
+
+For the detailed architecture, project scope, limitations and validation notes, read:
+
+➡️ **[PROJECT_REPORT.md](./PROJECT_REPORT.md)**
+
+## 🎓 Project Identity
+
+- **Project:** AERO-CHEM — Powertrain & Route Planning Laboratory
+- **Domains:** Engineering Chemistry and Information Technology
+- **Platform:** Browser-based web application
+- **Purpose:** Educational engineering simulation, visualization and analysis
 
 ---
 
-**⚙️ Engineering • 🧪 Chemistry • 💻 Technology • 🚗 Automotive Innovation**
+<div align="center">
+
+### ⚙️ ENGINEERING · 🧪 CHEMISTRY · 💻 TECHNOLOGY · 🚘 INNOVATION
+
+**[🌐 Open Live Application](https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/)**
+
+*Built to connect engineering concepts with interactive technology.*
+
+</div>
