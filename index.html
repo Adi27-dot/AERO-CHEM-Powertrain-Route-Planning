@@ -3223,22 +3223,34 @@
     };
 
     function updateQuickCalcs() {
-      const d = parseFloat($('#qcDist').value) || 0;
-      const f = parseFloat($('#qcFuel').value) || 0;
-      $('#qcResMil').textContent = f > 0 ? (d / f).toFixed(2) + ' km/unit' : '—';
+      const readNumber = selector => {
+        const value = $(selector).value.trim();
+        if (value === '') return null;
+        const number = Number(value);
+        return Number.isFinite(number) ? number : null;
+      };
+      const d = readNumber('#qcDist');
+      const f = readNumber('#qcFuel');
+      const validDistance = d !== null && d >= 0;
+      const validFuel = f !== null && f > 0;
+      $('#qcResMil').textContent = validDistance && validFuel
+        ? (d / f).toFixed(2) + ' km/unit' : '—';
 
-      const td = parseFloat($('#qcTripDist').value) || 0;
-      const m = parseFloat($('#qcMil').value) || 0;
-      const p = parseFloat($('#qcPrice').value) || 0;
-      $('#qcResCost').textContent = m > 0 ? '₹ ' + ((td / m) * p).toFixed(2) : '—';
+      const td = readNumber('#qcTripDist');
+      const m = readNumber('#qcMil');
+      const p = readNumber('#qcPrice');
+      $('#qcResCost').textContent = td !== null && td >= 0 && m !== null && m > 0 && p !== null && p >= 0
+        ? '₹ ' + ((td / m) * p).toFixed(2) : '—';
 
-      const cp = parseFloat($('#qcCpkPrice').value) || 0;
-      const cm = parseFloat($('#qcCpkMil').value) || 0;
-      $('#qcResCpk').textContent = cm > 0 ? '₹ ' + (cp / cm).toFixed(2) + ' / km' : '—';
+      const cp = readNumber('#qcCpkPrice');
+      const cm = readNumber('#qcCpkMil');
+      $('#qcResCpk').textContent = cp !== null && cp >= 0 && cm !== null && cm > 0
+        ? '₹ ' + (cp / cm).toFixed(2) + ' / km' : '—';
 
-      const fUsed = parseFloat($('#qcCvFuel').value) || 0;
-      const cvVal = parseFloat($('#qcCvVal').value) || 0;
-      $('#qcResEnergy').textContent = (fUsed * cvVal).toFixed(2) + ' MJ';
+      const fUsed = readNumber('#qcCvFuel');
+      const cvVal = readNumber('#qcCvVal');
+      $('#qcResEnergy').textContent = fUsed !== null && fUsed >= 0 && cvVal !== null && cvVal >= 0
+        ? (fUsed * cvVal).toFixed(2) + ' MJ' : '—';
     }
     ['#qcDist', '#qcFuel', '#qcTripDist', '#qcMil', '#qcPrice', '#qcCpkPrice', '#qcCpkMil', '#qcCvFuel', '#qcCvVal'].forEach(id => {
       $(id).addEventListener('input', updateQuickCalcs);
