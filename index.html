@@ -4,7 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <title>AERO-CHEM | Advanced Powertrain, Combustion & Real-World Route Planning Lab</title>
+  <meta name="theme-color" content="#070a0e">
+  <meta name="description" content="Explore AERO-CHEM, an educational engineering project combining 3D powertrain visualization, combustion and fuel analysis, engineering calculators, and hybrid offline/online route planning.">
+  <link rel="canonical" href="https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AERO-CHEM | Powertrain & Route Planning Laboratory">
+  <meta property="og:description" content="An interactive educational engineering lab for 3D powertrain visualization, fuel economics, combustion analysis, and route estimation.">
+  <meta property="og:url" content="https://adi27-dot.github.io/AERO-CHEM-Powertrain-Route-Planning/">
+  <title>AERO-CHEM | Powertrain & Route Planning Laboratory</title>
   
   <!-- Leaflet Map Engine (100% Offline Local Assets) -->
   <link rel="stylesheet" href="./leaflet.css"/>
@@ -815,13 +822,13 @@
       </div>
       <div class="brand-text">
         <h1>AERO-CHEM POWERTRAIN & ROUTE LAB</h1>
-        <p>Real-World Geographic Route Planner • High-Detail Village & Town Search • 3D Telemetry</p>
+        <p>Geographic Route Estimation • Local Place Search • Simulated 3D Telemetry</p>
       </div>
     </div>
 
     <div class="telemetry-pills">
       <div class="pill"><span class="pill-dot"></span> Three.js WebGL (r128)</div>
-      <div class="pill"><span class="pill-dot" style="background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan);"></span> Esri Online Maps • Limited Offline Cache</div>
+      <div class="pill"><span class="pill-dot" style="background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan);"></span> Esri Online Maps • Regional Offline Cache</div>
       <button class="theme-toggle-btn" id="themeBtn" title="Toggle Theme">
         <span id="themeLabel">Light Mode</span>
       </button>
@@ -1075,8 +1082,8 @@
           </div>
 
           <!-- Map Style & Offline Mode Switcher -->
-          <select class="map-layer-select" id="mapLayerSelect" title="Select an online map or the limited local tile cache">
-            <option value="offline_streets">Map Style: Offline Cache (limited zoom 0-2 tiles)</option>
+          <select class="map-layer-select" id="mapLayerSelect" title="Select an online map layer or the regional local tile cache">
+            <option value="offline_streets">Map Style: Offline Streets (regional cache, zoom 0–12 where available)</option>
             <option value="esri_streets" selected>Map Style: Esri World Streets (Online)</option>
             <option value="esri_satellite">Map Style: Esri World Satellite Imagery (Online)</option>
           </select>
@@ -1536,7 +1543,7 @@
         url: './tiles/{z}/{x}/{y}.jpg',
         attribution: 'Cached map tiles &copy; Esri (limited local coverage)',
         minZoom: 0,
-        maxNativeZoom: 2,
+        maxNativeZoom: 12,
         maxZoom: 18
       },
       esri_streets: {
@@ -2365,7 +2372,7 @@
         center: [18.7, 73.5],
         zoom: 8,
         zoomControl: true,
-        attributionControl: false
+        attributionControl: true
       });
 
       // Set the default online street map.
@@ -2529,7 +2536,10 @@
 
       // 2. Query free Photon Geocoder (Zero-API worldwide OpenStreetMap place search)
       fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`)
-        .then(r => r.json())
+        .then(r => {
+          if (!r.ok) throw new Error(`Geocoder request failed: ${r.status}`);
+          return r.json();
+        })
         .then(data => {
           if (seq !== latestSearchSeq) return;
           spinner.style.display = 'none';
@@ -2556,7 +2566,16 @@
           }
         })
         .catch(() => {
-          if (seq === latestSearchSeq) spinner.style.display = 'none';
+          if (seq !== latestSearchSeq) return;
+          spinner.style.display = 'none';
+          const notice = document.createElement('div');
+          notice.className = 'search-status';
+          notice.style.cssText = 'padding:10px 12px; color:var(--text-muted); font-size:0.76rem; text-align:center; border-top:1px solid var(--border-subtle);';
+          notice.textContent = localMatches.length
+            ? 'Online place search is unavailable. Showing saved local places.'
+            : 'Online place search is unavailable. Check your connection or try a saved local place.';
+          dropdown.appendChild(notice);
+          dropdown.style.display = 'block';
         });
     }
 
