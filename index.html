@@ -846,7 +846,108 @@
       flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--text-dim);
       font-family: var(--font-mono);
     }
-  </style>
+  
+    /* AERO-CHEM RESPONSIVE LAYOUT REFINEMENTS
+       Presentation-only overrides: simulation, routing and map logic remain unchanged. */
+    @media (max-width: 760px) {
+      html, body { max-width: 100%; }
+      body { padding: 14px 12px 34px; }
+      .dashboard-grid,
+      .dashboard-grid > *,
+      .stage-deck,
+      .control-deck { min-width: 0; }
+      .top-bar { align-items: flex-start; gap: 12px; }
+      .brand-group { min-width: 0; }
+      .brand-text { min-width: 0; }
+      .brand-text h1 { overflow-wrap: anywhere; }
+      .brand-text p { overflow-wrap: anywhere; }
+      .telemetry-pills { width: 100%; gap: 7px; }
+      .pill { max-width: 100%; white-space: normal; }
+      .control-deck,
+      .map-panel-container { padding: 14px; }
+      .main-view-switcher { flex-wrap: wrap; }
+      .view-tab-btn { min-width: 0; padding: 10px 8px; }
+      .viewport-container { height: clamp(340px, 58svh, 440px); }
+      .viewport-overlay-top { left: 10px; right: 10px; top: 10px; gap: 8px; }
+      .hud-chip-group { flex-wrap: wrap; gap: 6px; }
+      .hud-btn { padding: 7px 9px; }
+      .telemetry-cam-select { max-width: 42%; }
+      .viewport-overlay-bottom {
+        left: 8px; right: 8px; bottom: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .tele-bar-card { min-width: 0; padding: 7px 8px; }
+      .tele-card-title, .tele-metrics { gap: 5px; font-size: 0.68rem; }
+      .tele-card-title span:first-child { min-width: 0; overflow-wrap: anywhere; }
+      .map-frame-box { height: clamp(300px, 52svh, 400px); min-height: 280px; }
+      .map-control-bar { align-items: stretch; justify-content: flex-start; }
+      .map-point-picker { flex: 1 1 100%; min-width: 0; }
+      .map-point-picker select,
+      .map-layer-select { min-width: 0; }
+      .map-layer-select { width: 100%; }
+      .map-search-bar { padding: 8px 10px; }
+      .search-result-item { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+      .place-info { min-width: 0; flex: 1 1 100%; }
+      .place-actions { width: 100%; }
+      .place-actions .btn-set-pt { flex: 1; min-height: 36px; }
+      .map-floating-stats { top: 8px; right: 8px; padding: 8px 10px; max-width: calc(100% - 16px); }
+      .map-floating-stats .dist-num { font-size: 1.1rem; }
+      .route-fuel-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .tabs-nav { scrollbar-width: thin; }
+      .tab-btn { padding: 10px 13px; }
+      .tab-content { min-width: 0; padding: 16px; }
+      .table-responsive { max-width: 100%; }
+      .chem-grid,
+      .quick-calc-grid,
+      .scope-grid { grid-template-columns: minmax(0, 1fr); }
+      .chem-card h4 { flex-wrap: wrap; gap: 4px 8px; }
+      .chem-meta-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .viva-card { padding: 12px 14px; }
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 10px 8px 28px; }
+      .brand-icon { width: 34px; height: 34px; flex-basis: 34px; }
+      .brand-text h1 { font-size: 0.98rem; }
+      .brand-text p { font-size: 0.65rem; }
+      .telemetry-pills { align-items: stretch; }
+      .telemetry-pills .pill,
+      .telemetry-pills .theme-toggle-btn { justify-content: center; }
+      .control-deck,
+      .map-panel-container { padding: 11px; }
+      .segmented-control { flex-wrap: wrap; }
+      .segmented-control button { min-width: 0; padding: 9px 5px; }
+      .param-group,
+      .v-card-grid { grid-template-columns: minmax(0, 1fr); }
+      .main-view-switcher { flex-direction: column; }
+      .view-tab-btn { width: 100%; }
+      .viewport-container { height: 360px; }
+      .viewport-overlay-top { align-items: flex-start; flex-direction: column; }
+      .telemetry-cam-select { max-width: 100%; }
+      .viewport-overlay-bottom { grid-template-columns: minmax(0, 1fr); }
+      .map-frame-box { height: 320px; }
+      .map-point-picker { gap: 6px; }
+      .map-point-picker select { width: 0; }
+      .map-layer-select { width: 100%; }
+      .route-fuel-grid { grid-template-columns: minmax(0, 1fr); }
+      .chem-meta-list { grid-template-columns: minmax(0, 1fr); }
+      .tab-content { padding: 12px; }
+      .gauge-block { padding: 10px; }
+      .gauge-value { font-size: 1.2rem; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      button, select, input { touch-action: manipulation; }
+      .theme-toggle-btn,
+      .segmented-control button,
+      .view-tab-btn,
+      .hud-btn,
+      .btn-set-pt,
+      .btn-apply-route { min-height: 40px; }
+    }
+
+</style>
     <meta name="google-site-verification" content="COcF43h4XaphWw1ofqAvKj5AEHPoku0IyF9OTeanBKI" />
 </head>
 <body>
