@@ -937,6 +937,22 @@
       .gauge-value { font-size: 1.2rem; }
     }
 
+    /* Visible keyboard focus without changing the normal pointer-driven design. */
+    :where(button, input, select, a, [tabindex]):focus-visible {
+      outline: 3px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    /* Respect system preferences for reduced motion. */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     @media (hover: none) and (pointer: coarse) {
       button, select, input { touch-action: manipulation; }
       .theme-toggle-btn,
@@ -967,7 +983,7 @@
     <div class="telemetry-pills">
       <div class="pill"><span class="pill-dot"></span> Three.js WebGL (r128)</div>
       <div class="pill"><span class="pill-dot" style="background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan);"></span> Esri Online Maps • Regional Offline Cache</div>
-      <button class="theme-toggle-btn" id="themeBtn" title="Toggle Theme">
+      <button class="theme-toggle-btn" id="themeBtn" type="button" aria-label="Toggle colour theme" title="Toggle Theme">
         <span id="themeLabel">Light Mode</span>
       </button>
     </div>
@@ -983,7 +999,7 @@
       <div>
         <div class="section-title">Industry Benchmarks & Presets</div>
         <div class="preset-select-wrap">
-          <select id="presetSelect">
+          <select id="presetSelect" aria-label="Choose an industry benchmark preset">
             <option value="dual_hatchback">Duel: Hatchback (Petrol) vs Sedan (CNG)</option>
             <option value="suv_vs_bike">Fleet: Diesel SUV vs Commuter Bike (Petrol)</option>
             <option value="e20_flex">Biofuel Trial: Pure Petrol vs E20 Flex-Fuel</option>
@@ -1015,18 +1031,18 @@
       <!-- Distance / Budget & Map Quick Launcher -->
       <div class="param-group">
         <div class="input-field">
-          <label id="lblMainParam">
+          <label id="lblMainParam" for="inputMainParam">
             <span>Trip Distance</span>
           </label>
           <div class="input-with-unit">
-            <input id="inputMainParam" type="number" step="any" value="148.5" min="1" max="50000">
+            <input id="inputMainParam" aria-label="Trip distance or budget" type="number" step="any" value="148.5" min="1" max="50000">
             <span class="unit" id="unitMainParam">km</span>
           </div>
         </div>
         <div class="input-field" id="wrapTrips">
-          <label>Monthly Trips</label>
+          <label for="inputTrips">Monthly Trips</label>
           <div class="input-with-unit">
-            <input id="inputTrips" type="number" step="1" value="1" min="1" max="100">
+            <input id="inputTrips" aria-label="Number of monthly trips" type="number" step="1" value="1" min="1" max="100">
             <span class="unit">trips</span>
           </div>
         </div>
@@ -1050,18 +1066,18 @@
         <!-- Vehicle A -->
         <div class="v-card A" id="vCardA">
           <div class="v-card-header">
-            <input class="veh-name-input" id="nameA" value="Aero Hatchback" maxlength="24">
+            <input class="veh-name-input" id="nameA" aria-label="Vehicle A name" value="Aero Hatchback" maxlength="24">
             <span class="badge-chassis">Car</span>
           </div>
           <div class="v-card-grid">
-            <select id="typeA"><option value="car" selected>Sedan / Car</option><option value="bike">Motorcycle</option></select>
-            <select id="fuelA"><option selected>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option><option>E20</option></select>
+            <select id="typeA" aria-label="Vehicle A type"><option value="car" selected>Sedan / Car</option><option value="bike">Motorcycle</option></select>
+            <select id="fuelA" aria-label="Vehicle A fuel type"><option selected>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option><option>E20</option></select>
             <div class="input-with-unit">
-              <input id="milA" type="number" step="0.1" value="20.0" min="1" max="100">
+              <input id="milA" aria-label="Vehicle A mileage" type="number" step="0.1" value="20.0" min="1" max="100">
               <span class="unit" id="uMilA">km/L</span>
             </div>
             <div class="input-with-unit">
-              <input id="priA" type="number" step="0.5" value="104.0" min="1" max="500">
+              <input id="priA" aria-label="Vehicle A fuel price" type="number" step="0.5" value="104.0" min="1" max="500">
               <span class="unit" id="uPriA">₹/L</span>
             </div>
           </div>
@@ -1070,18 +1086,18 @@
         <!-- Vehicle B -->
         <div class="v-card B" id="vCardB">
           <div class="v-card-header">
-            <input class="veh-name-input" id="nameB" value="Eco CNG Sedan" maxlength="24">
+            <input class="veh-name-input" id="nameB" aria-label="Vehicle B name" value="Eco CNG Sedan" maxlength="24">
             <span class="badge-chassis">Car</span>
           </div>
           <div class="v-card-grid">
-            <select id="typeB"><option value="car" selected>Sedan / Car</option><option value="bike">Motorcycle</option></select>
-            <select id="fuelB"><option>Petrol</option><option>Diesel</option><option selected>CNG</option><option>LPG</option><option>E20</option></select>
+            <select id="typeB" aria-label="Vehicle B type"><option value="car" selected>Sedan / Car</option><option value="bike">Motorcycle</option></select>
+            <select id="fuelB" aria-label="Vehicle B fuel type"><option>Petrol</option><option>Diesel</option><option selected>CNG</option><option>LPG</option><option>E20</option></select>
             <div class="input-with-unit">
-              <input id="milB" type="number" step="0.1" value="28.0" min="1" max="100">
+              <input id="milB" aria-label="Vehicle B mileage" type="number" step="0.1" value="28.0" min="1" max="100">
               <span class="unit" id="uMilB">km/kg</span>
             </div>
             <div class="input-with-unit">
-              <input id="priB" type="number" step="0.5" value="76.0" min="1" max="500">
+              <input id="priB" aria-label="Vehicle B fuel price" type="number" step="0.5" value="76.0" min="1" max="500">
               <span class="unit" id="uPriB">₹/kg</span>
             </div>
           </div>
@@ -1090,18 +1106,18 @@
         <!-- Vehicle C (Hidden by default in 2-veh mode) -->
         <div class="v-card C" id="vCardC" style="display: none;">
           <div class="v-card-header">
-            <input class="veh-name-input" id="nameC" value="Diesel CRDi SUV" maxlength="24">
+            <input class="veh-name-input" id="nameC" aria-label="Vehicle C name" value="Diesel CRDi SUV" maxlength="24">
             <span class="badge-chassis">Car</span>
           </div>
           <div class="v-card-grid">
-            <select id="typeC"><option value="car" selected>Sedan / Car</option><option value="bike">Motorcycle</option></select>
-            <select id="fuelC"><option>Petrol</option><option selected>Diesel</option><option>CNG</option><option>LPG</option><option>E20</option></select>
+            <select id="typeC" aria-label="Vehicle C type"><option value="car" selected>Sedan / Car</option><option value="bike">Motorcycle</option></select>
+            <select id="fuelC" aria-label="Vehicle C fuel type"><option>Petrol</option><option selected>Diesel</option><option>CNG</option><option>LPG</option><option>E20</option></select>
             <div class="input-with-unit">
-              <input id="milC" type="number" step="0.1" value="15.5" min="1" max="100">
+              <input id="milC" aria-label="Vehicle C mileage" type="number" step="0.1" value="15.5" min="1" max="100">
               <span class="unit" id="uMilC">km/L</span>
             </div>
             <div class="input-with-unit">
-              <input id="priC" type="number" step="0.5" value="92.0" min="1" max="500">
+              <input id="priC" aria-label="Vehicle C fuel price" type="number" step="0.5" value="92.0" min="1" max="500">
               <span class="unit" id="uPriC">₹/L</span>
             </div>
           </div>
@@ -1110,18 +1126,18 @@
         <!-- Vehicle D (Hidden by default in 2-veh mode) -->
         <div class="v-card D" id="vCardD" style="display: none;">
           <div class="v-card-header">
-            <input class="veh-name-input" id="nameD" value="Sport Commuter" maxlength="24">
+            <input class="veh-name-input" id="nameD" aria-label="Vehicle D name" value="Sport Commuter" maxlength="24">
             <span class="badge-chassis">Bike</span>
           </div>
           <div class="v-card-grid">
-            <select id="typeD"><option value="car">Sedan / Car</option><option value="bike" selected>Motorcycle</option></select>
-            <select id="fuelD"><option selected>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option><option>E20</option></select>
+            <select id="typeD" aria-label="Vehicle D type"><option value="car">Sedan / Car</option><option value="bike" selected>Motorcycle</option></select>
+            <select id="fuelD" aria-label="Vehicle D fuel type"><option selected>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option><option>E20</option></select>
             <div class="input-with-unit">
-              <input id="milD" type="number" step="0.1" value="38.0" min="1" max="100">
+              <input id="milD" aria-label="Vehicle D mileage" type="number" step="0.1" value="38.0" min="1" max="100">
               <span class="unit" id="uMilD">km/L</span>
             </div>
             <div class="input-with-unit">
-              <input id="priD" type="number" step="0.5" value="104.0" min="1" max="500">
+              <input id="priD" aria-label="Vehicle D fuel price" type="number" step="0.5" value="104.0" min="1" max="500">
               <span class="unit" id="uPriD">₹/L</span>
             </div>
           </div>
@@ -1160,7 +1176,7 @@
             <button class="hud-btn" id="btnSimSpeed">1.0x</button>
           </div>
 
-          <select class="telemetry-cam-select" id="camSelect" title="Select Viewport Camera Angle">
+          <select class="telemetry-cam-select" id="camSelect" aria-label="Select viewport camera angle" title="Select Viewport Camera Angle">
             <option value="chase">Camera: Dynamic Chase View</option>
             <option value="side">Camera: Cinematic Side Elevation</option>
             <option value="engine">Camera: Powertrain Macro (X-Ray)</option>
@@ -1205,22 +1221,22 @@
         <div class="map-control-bar">
           <div class="map-point-picker">
             <span class="point-dot origin" title="Point A (Origin)"></span>
-            <select id="mapOriginSelect" title="Select Origin City or Click on Map">
+            <select id="mapOriginSelect" aria-label="Choose route origin" title="Select Origin City or Click on Map">
               <!-- Populated via JS -->
             </select>
           </div>
 
-          <button class="btn-swap-pts" id="btnSwapRoutePoints" title="Swap Origin and Destination">⇄</button>
+          <button class="btn-swap-pts" id="btnSwapRoutePoints" type="button" aria-label="Swap route origin and destination" title="Swap Origin and Destination">⇄</button>
 
           <div class="map-point-picker">
             <span class="point-dot dest" title="Point B (Destination)"></span>
-            <select id="mapDestSelect" title="Select Destination City or Click on Map">
+            <select id="mapDestSelect" aria-label="Choose route destination" title="Select Destination City or Click on Map">
               <!-- Populated via JS -->
             </select>
           </div>
 
           <!-- Map Style & Offline Mode Switcher -->
-          <select class="map-layer-select" id="mapLayerSelect" title="Select an online map layer or the regional local tile cache">
+          <select class="map-layer-select" id="mapLayerSelect" aria-label="Choose map layer" title="Select an online map layer or the regional local tile cache">
             <option value="offline_streets">Map Style: Offline Streets (regional cache, zoom 0–12 where available)</option>
             <option value="esri_streets" selected>Map Style: Esri World Streets (Online)</option>
             <option value="esri_satellite">Map Style: Esri World Satellite Imagery (Online)</option>
@@ -1333,9 +1349,9 @@
           <div class="tab-pane" id="tab-calculators">
             <div class="quick-calc-grid">
               <div class="calc-card">
-                <label>Distance & Fuel Input</label>
-                <input id="qcDist" type="number" value="150" placeholder="Distance in km">
-                <input id="qcFuel" type="number" value="7.5" placeholder="Fuel used (L or kg)">
+                <label for="qcDist">Distance & Fuel Input</label>
+                <input id="qcDist" aria-label="Distance in kilometres" type="number" value="150" placeholder="Distance in km">
+                <input id="qcFuel" aria-label="Fuel used in litres or kilograms" type="number" value="7.5" placeholder="Fuel used (L or kg)">
                 <div class="calc-out-box">
                   <span>Calculated Mileage:</span>
                   <strong id="qcResMil">20.00 km/unit</strong>
@@ -1343,10 +1359,10 @@
               </div>
 
               <div class="calc-card">
-                <label>Trip Operating Cost</label>
-                <input id="qcTripDist" type="number" value="120" placeholder="Trip Distance (km)">
-                <input id="qcMil" type="number" value="22" placeholder="Vehicle Mileage">
-                <input id="qcPrice" type="number" value="104" placeholder="Fuel Price (₹/unit)">
+                <label for="qcTripDist">Trip Operating Cost</label>
+                <input id="qcTripDist" aria-label="Trip distance in kilometres" type="number" value="120" placeholder="Trip Distance (km)">
+                <input id="qcMil" aria-label="Vehicle mileage" type="number" value="22" placeholder="Vehicle Mileage">
+                <input id="qcPrice" aria-label="Fuel price per unit" type="number" value="104" placeholder="Fuel Price (₹/unit)">
                 <div class="calc-out-box">
                   <span>Total Trip Cost:</span>
                   <strong id="qcResCost">₹ 567.27</strong>
@@ -1354,9 +1370,9 @@
               </div>
 
               <div class="calc-card">
-                <label>Cost Per Kilometer (CPK)</label>
-                <input id="qcCpkPrice" type="number" value="76" placeholder="Fuel Price (₹)">
-                <input id="qcCpkMil" type="number" value="28" placeholder="Mileage (km/unit)">
+                <label for="qcCpkPrice">Cost Per Kilometer (CPK)</label>
+                <input id="qcCpkPrice" aria-label="Fuel price for cost per kilometre calculation" type="number" value="76" placeholder="Fuel Price (₹)">
+                <input id="qcCpkMil" aria-label="Mileage for cost per kilometre calculation" type="number" value="28" placeholder="Mileage (km/unit)">
                 <div class="calc-out-box">
                   <span>Cost per km:</span>
                   <strong id="qcResCpk">₹ 2.71 / km</strong>
@@ -1364,9 +1380,9 @@
               </div>
 
               <div class="calc-card">
-                <label>Chemical Energy Yield</label>
-                <input id="qcCvFuel" type="number" value="10" placeholder="Fuel burned (units)">
-                <input id="qcCvVal" type="number" value="34.2" placeholder="Calorific Value (MJ/unit)">
+                <label for="qcCvFuel">Chemical Energy Yield</label>
+                <input id="qcCvFuel" aria-label="Fuel quantity for energy calculation" type="number" value="10" placeholder="Fuel burned (units)">
+                <input id="qcCvVal" aria-label="Calorific value in megajoules per unit" type="number" value="34.2" placeholder="Calorific Value (MJ/unit)">
                 <div class="calc-out-box">
                   <span>Gross Energy:</span>
                   <strong id="qcResEnergy">342.00 MJ</strong>
@@ -2252,6 +2268,12 @@
     }
 
     function updateSimulationStep(now) {
+      // Stop the render/update loop while the tab is backgrounded.
+      if (document.hidden) {
+        animRafId = null;
+        return;
+      }
+
       if (STATE.isPaused) {
         simPrevTime = now;
         animRafId = requestAnimationFrame(updateSimulationStep);
@@ -3390,6 +3412,14 @@
     updateQuickCalcs();
 
     animRafId = requestAnimationFrame(updateSimulationStep);
+
+    // Resume rendering when the page becomes visible again.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && animRafId === null) {
+        simPrevTime = performance.now();
+        animRafId = requestAnimationFrame(updateSimulationStep);
+      }
+    });
 
   })();
   </script>
