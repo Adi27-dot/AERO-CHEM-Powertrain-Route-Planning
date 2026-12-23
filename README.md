@@ -96,6 +96,15 @@ AERO-CHEM-Powertrain-Route-Planning/
 └── tiles/                 # Regional offline map tile cache
 ```
 
+
+## 👥 Contributors
+
+Thanks to the contributors associated with this project:
+
+- [ashishnagare](https://github.com/ashishnagare)
+- [parvatsanskruti](https://github.com/parvatsanskruti)
+- [shindeakanksha158-lgtm](https://github.com/shindeakanksha158-lgtm)
+
 ## ⚠️ Scope & Important Limitations
 
 - **Educational simulation:** This project is not a physical vehicle test bench, certified engineering instrument or diagnostic tool.
