@@ -105,6 +105,12 @@ Thanks to the contributors associated with this project:
 - [parvatsanskruti](https://github.com/parvatsanskruti)
 - [shindeakanksha158-lgtm](https://github.com/shindeakanksha158-lgtm)
 
+## ♿ Accessibility & Performance Notes
+
+The interface includes accessible names for its primary form controls and route selectors, visible keyboard-focus indicators, and reduced-motion styling for CSS-driven effects. The animation loop also stops updating while the browser tab is hidden and resumes when the tab becomes visible again.
+
+These measures improve usability and avoid unnecessary background work. They do not replace testing with screen readers, keyboard-only navigation, browser performance tools or real mobile devices. The 3D scene still uses WebGL and should be checked on lower-powered devices.
+
 ## ⚠️ Scope & Important Limitations
 
 - **Educational simulation:** This project is not a physical vehicle test bench, certified engineering instrument or diagnostic tool.
