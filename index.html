@@ -1533,9 +1533,9 @@
     const FUELS = {
       Petrol: {
         unit: 'L',
-        cv: 34.2,           // Calorific Value in MJ/L
+        cv: 33.0,           // LHV in MJ/L: 44.3 MJ/kg NCV × 0.745 kg/L
         density: 0.745,     // kg/L
-        co2_factor: 2.31,   // kg CO2 per L
+        co2_factor: 2.29,   // kg CO2/L: IPCC road-transport EF × LHV, rounded
         default_price: 104.0,
         afr: 14.7,          // Stoichiometric Air-Fuel Ratio
         thermal_eff: 30.5,  // % representative modern GDI
@@ -1547,9 +1547,9 @@
       },
       Diesel: {
         unit: 'L',
-        cv: 38.6,
+        cv: 35.8,           // LHV in MJ/L: 43.0 MJ/kg NCV × 0.832 kg/L, rounded
         density: 0.832,
-        co2_factor: 2.68,
+        co2_factor: 2.65,   // kg CO2/L: IPCC road-transport EF × LHV, rounded
         default_price: 92.0,
         afr: 14.5,
         thermal_eff: 36.8,  // Higher compression ratio yields higher thermal efficiency
@@ -1562,8 +1562,8 @@
       CNG: {
         unit: 'kg',
         cv: 48.0,
-        density: 0.717,     // Gas NTP
-        co2_factor: 2.75,
+        density: 0.717,     // kg/m³ near standard conditions; informational only (fuel is billed by kg)
+        co2_factor: 2.69,   // kg CO2/kg: IPCC road-transport EF × LHV, rounded
         default_price: 76.0,
         afr: 17.2,
         thermal_eff: 29.8,
@@ -1575,9 +1575,9 @@
       },
       LPG: {
         unit: 'L',
-        cv: 25.3,
+        cv: 25.5,           // LHV in MJ/L: 47.3 MJ/kg NCV × 0.540 kg/L, rounded
         density: 0.540,
-        co2_factor: 1.51,
+        co2_factor: 1.61,   // kg CO2/L: IPCC road-transport EF × LHV, rounded
         default_price: 68.0,
         afr: 15.6,
         thermal_eff: 28.5,
@@ -1589,11 +1589,11 @@
       },
       E20: {
         unit: 'L',
-        cv: 31.6,
+        cv: 30.6,           // Published representative E20 LHV in MJ/L
         density: 0.755,
-        co2_factor: 2.15,
+        co2_factor: 2.15,   // Approximate total tailpipe CO2 kg/L from 80:20 v/v gasoline–ethanol blend
         default_price: 95.0,
-        afr: 13.9,
+        afr: 13.3,          // Representative published E20 stoichiometric mass AFR
         thermal_eff: 31.2,
         eq: "0.8 C₈H₁₈ + 0.2 C₂H₅OH + 10.6 O₂ → 6.8 CO₂ + 7.8 H₂O",
         chem_name: "Gasoline (80%) + Bio-Ethanol (20%)",
@@ -3211,7 +3211,7 @@
           <div class="chem-eq-box">${f.eq}</div>
           <div class="chem-meta-list">
             <span>Calorific Value: <strong>${f.cv} MJ/${f.unit}</strong></span>
-            <span>CO₂ Factor: <strong>${f.co2_factor} kg/${f.unit}</strong></span>
+            <span>Tailpipe CO₂ factor (reference): <strong>${f.co2_factor} kg/${f.unit}</strong></span>
             <span>Stoich AFR: <strong>${f.afr}:1</strong></span>
             <span>Brake Thermal Eff. (nominal): <strong>${f.thermal_eff}%</strong></span>
             <span>Atomic H/C ratio: <strong>${f.hC}</strong></span>
@@ -3223,7 +3223,7 @@
       });
       const footnote = document.createElement('p');
       footnote.className = 'chem-method-note';
-      footnote.innerHTML = '<strong>Method note:</strong> LHV values are model reference inputs (liquid fuels per litre; CNG per kilogram). Balanced equations show pure O₂; listed AFR values are mass ratios (kg air/kg fuel), with dry-air composition approximated as 3.76 mol N₂ per mol O₂. CO₂ mass uses 44.01 g/mol, while elemental carbon uses 12.01 g/mol. E20 H/C is an approximate molar-surrogate value, not a measured commercial blend composition. Fuel prices are editable reference assumptions, not live pump prices.';
+      footnote.innerHTML = '<strong>Method note:</strong> Petrol, diesel, LPG and CNG tailpipe CO₂ factors use the IPCC 2006 road-transport default factors (Table 3.2.1), converted to the displayed fuel unit using the configured LHV. Liquid-fuel LHV values use representative net-calorific values and densities; actual fuel composition varies. E20 uses a published representative LHV and stoichiometric AFR; its CO₂ factor is an approximate total tailpipe blend estimate and includes ethanol-derived biogenic CO₂ (which is reported separately from fossil CO₂ in GHG inventories). Balanced equations show pure O₂; listed AFR values are mass ratios (kg air/kg fuel). E20 H/C is an approximate molar-surrogate value, not a measured commercial blend composition. Thermal efficiencies and fuel prices are illustrative model assumptions, not universal measured values or live pump prices.';
       container.appendChild(footnote);
     }
 
