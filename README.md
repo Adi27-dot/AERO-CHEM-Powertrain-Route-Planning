@@ -161,3 +161,5 @@ The chemistry cards show model-derived CO₂ intensity per unit of LHV energy an
 Route initialization synchronizes the trip-distance input with the map planner's estimated distance. The route remains a straight-line Haversine estimate with an empirical circuity multiplier, not road-network navigation. Telemetry remains simulated; flow-rate displays convert the model's per-second fuel use into mL/s for liquid fuels or g/s for CNG.
 
 The future roadmap describes proposed work only. ISO 14064-aligned draft reporting is not equivalent to an independently audited or certified GHG inventory or carbon credit.
+
+The standalone engineering calculators now select an active vehicle from the current fleet. Mileage, trip-cost and cost-per-kilometre fields use that vehicle's fuel unit (km/L or km/kg and ₹/L or ₹/kg); the energy calculator reads the selected fuel's LHV directly from the same fuel-property database, preventing liquid-volume and CNG-mass units from being mixed. Calculator outputs remain independent estimates based on the entered values.
