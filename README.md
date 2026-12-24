@@ -160,6 +160,8 @@ The chemistry cards show model-derived CO₂ intensity per unit of LHV energy an
 
 Route initialization synchronizes the trip-distance input with the map planner's estimated distance. The route remains a straight-line Haversine estimate with an empirical circuity multiplier, not road-network navigation. Telemetry remains simulated; flow-rate displays convert the model's per-second fuel use into mL/s for liquid fuels or g/s for CNG.
 
+The place selectors are alphabetically grouped into Maharashtra and other Indian cities. The embedded list uses the current display names **Ahilyanagar** and **Chhatrapati Sambhajinagar**; former names are retained only as explanatory context where useful. Delhi–Agra and Bengaluru–Mysuru are available as quick route presets. Custom map pins can be placed by selecting the custom-pin option and clicking the map; in the offline canvas fallback, clicks alternate between origin A and destination B.
+
 The future roadmap describes proposed work only. ISO 14064-aligned draft reporting is not equivalent to an independently audited or certified GHG inventory or carbon credit.
 
 The standalone engineering calculators now select an active vehicle from the current fleet. Mileage, trip-cost and cost-per-kilometre fields use that vehicle's fuel unit (km/L or km/kg and ₹/L or ₹/kg); the energy calculator reads the selected fuel's LHV directly from the same fuel-property database, preventing liquid-volume and CNG-mass units from being mixed. Calculator outputs remain independent estimates based on the entered values.
