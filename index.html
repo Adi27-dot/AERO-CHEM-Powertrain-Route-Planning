@@ -975,7 +975,7 @@
         <img src="./logo.svg" alt="AERO-CHEM logo" width="44" height="44" fetchpriority="high">
       </div>
       <div class="brand-text">
-        <h1>AERO-CHEM POWERTRAIN & ROUTE LAB</h1>
+        <h1>AERO-CHEM | Powertrain &amp; Route Planning Laboratory</h1>
         <p>Geographic Route Estimation • Local Place Search • Simulated 3D Telemetry</p>
       </div>
     </div>
@@ -1040,7 +1040,7 @@
           </div>
         </div>
         <div class="input-field" id="wrapTrips">
-          <label for="inputTrips">Monthly Trips</label>
+          <label for="inputTrips">Monthly Trips (one-way per trip)</label>
           <div class="input-with-unit">
             <input id="inputTrips" aria-label="Number of monthly trips" type="number" step="1" value="1" min="1" max="100">
             <span class="unit">trips</span>
@@ -1221,25 +1221,25 @@
         <div class="map-control-bar">
           <div class="map-point-picker">
             <span class="point-dot origin" title="Point A (Origin)"></span>
-            <select id="mapOriginSelect" aria-label="Choose route origin" title="Select Origin City or Click on Map">
+            <select id="mapOriginSelect" aria-label="Choose route origin" title="Origin (A). Choose a place, or select Custom Pin and click the map to place it.">
               <!-- Populated via JS -->
             </select>
           </div>
 
-          <button class="btn-swap-pts" id="btnSwapRoutePoints" type="button" aria-label="Swap route origin and destination" title="Swap Origin and Destination">⇄</button>
+          <button class="btn-swap-pts" id="btnSwapRoutePoints" type="button" aria-label="Swap route origin and destination" title="Swap origin and destination (A ⇄ B)">⇄</button>
 
           <div class="map-point-picker">
             <span class="point-dot dest" title="Point B (Destination)"></span>
-            <select id="mapDestSelect" aria-label="Choose route destination" title="Select Destination City or Click on Map">
+            <select id="mapDestSelect" aria-label="Choose route destination" title="Destination (B). Choose a place, or select Custom Pin and click the map to place it.">
               <!-- Populated via JS -->
             </select>
           </div>
 
           <!-- Map Style & Offline Mode Switcher -->
           <select class="map-layer-select" id="mapLayerSelect" aria-label="Choose map layer" title="Select an online map layer or the regional local tile cache">
-            <option value="offline_streets">Map Style: Offline Streets (regional cache, zoom 0–12 where available)</option>
-            <option value="esri_streets" selected>Map Style: Esri World Streets (Online)</option>
-            <option value="esri_satellite">Map Style: Esri World Satellite Imagery (Online)</option>
+            <option value="offline_streets">Offline Streets (regional cache, zoom 0–12 where available)</option>
+            <option value="esri_streets" selected>Esri World Streets (Online)</option>
+            <option value="esri_satellite">Esri World Satellite Imagery (Online)</option>
           </select>
         </div>
 
@@ -1271,7 +1271,7 @@
       <!-- Real-Time Telemetry Gauges Ribbon -->
       <div class="gauges-ribbon">
         <div class="gauge-block">
-          <div class="gauge-label">Lead Velocity</div>
+          <div class="gauge-label">Lead Speed</div>
           <div class="gauge-val-group">
             <span class="gauge-value" id="valLeadSpeed">0.0</span>
             <span class="gauge-unit">km/h</span>
@@ -1459,7 +1459,7 @@
                   <span class="scope-pill">TensorFlow.js</span>
                   <span class="scope-pill">Neural models / tree-based XGBoost</span>
                   <span class="scope-pill">Driver Aggression Index</span>
-                  <span class="scope-pill">Ambient Aerodynamics</span>
+                  <span class="scope-pill">Air Density & Headwind</span>
                 </div>
               </div>
 
@@ -1490,10 +1490,10 @@
                   Generate ISO 14064-aligned draft greenhouse-gas reports using estimated (Tier 1) Scope 1 emissions and stated assumptions. Keep emissions estimates separate from voluntary offset projects or credits registered through programs such as Verra or Gold Standard. Model E20 as a 20% v/v ethanol–petrol blend and provide client-side PDF export; reports are not automatically audited, certified or tamper-proof.
                 </p>
                 <div class="scope-tech-pills">
-                  <span class="scope-pill">ISO 14064 Standards</span>
-                  <span class="scope-pill">Scope 1 GHG Audit</span>
-                  <span class="scope-pill">Verra / Gold Standard</span>
-                  <span class="scope-pill">Automated PDF Export</span>
+                  <span class="scope-pill">ISO 14064-aligned Draft</span>
+                  <span class="scope-pill">Estimated Tier 1 Scope 1</span>
+                  <span class="scope-pill">Voluntary Offset Registries</span>
+                  <span class="scope-pill">Client-side jsPDF / Print Report</span>
                 </div>
               </div>
 
@@ -1508,7 +1508,7 @@
   </main>
 
   <footer class="system-footer">
-    <div>AERO-CHEM Integrated Powertrain & Combustion Laboratory • Engineering Chemistry + IT Mini Project</div>
+    <div>AERO-CHEM | Powertrain &amp; Route Planning Laboratory</div>
     <div>Esri Online Map Layers • Regional Offline Cache • Three.js WebGL</div>
   </footer>
 
@@ -3272,7 +3272,7 @@
       STATE.mode = m;
       $('#btnModeTrip').setAttribute('aria-pressed', m === 'trip');
       $('#btnModeBudget').setAttribute('aria-pressed', m === 'budget');
-      $('#lblMainParam').textContent = m === 'trip' ? 'Trip Distance' : 'Total Fuel Budget';
+      $('#lblMainParam').textContent = m === 'trip' ? 'Trip Distance (km)' : 'Target Budget (₹)';
       $('#unitMainParam').textContent = m === 'trip' ? 'km' : '₹';
       $('#wrapTrips').style.opacity = m === 'trip' ? '1.0' : '0.4';
       $('#inputTrips').disabled = m === 'budget';
