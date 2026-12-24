@@ -1242,6 +1242,7 @@
             <option value="esri_satellite">Esri World Satellite Imagery (Online)</option>
           </select>
         </div>
+        <p class="map-route-note">Route distance is an estimate: straight-line distance is adjusted by a general road-detour factor, not live turn-by-turn routing. Custom Pin lets you set A and B by clicking the map; on the offline canvas, clicks alternate between A and B.</p>
 
         <!-- Map Viewport -->
         <div class="map-frame-box">
@@ -1607,7 +1608,7 @@
       { name: "Khandala", sub: "Ghat Section, Pune, Maharashtra", lat: 18.7610, lon: 73.3712 },
       { name: "Alandi", sub: "Pilgrimage Town, Pune, Maharashtra", lat: 18.6775, lon: 73.8967 },
       { name: "Dehu", sub: "Indrayani River, Pune, Maharashtra", lat: 18.7180, lon: 73.7695 },
-      { name: "Bhosari", sub: "MIDC Industrial Hub, Pune", lat: 18.6279, lon: 73.8447 },
+      { name: "Bhosari (PCMC)", sub: "Industrial area, Pimpri-Chinchwad (PCMC), Pune district", lat: 18.6279, lon: 73.8447 },
       { name: "Hinjawadi", sub: "IT Park Phase 1-3, Pune", lat: 18.5913, lon: 73.7389 },
       { name: "Hadapsar", sub: "Magarpatta / SP Infocity, Pune", lat: 18.5089, lon: 73.9260 },
       { name: "Saswad", sub: "Purandar Taluka, Pune, Maharashtra", lat: 18.3444, lon: 74.0296 },
@@ -1626,7 +1627,7 @@
 
       // Ahmednagar / Shirdi / Nashik Corridor
       { name: "Shirdi", sub: "Sai Baba Shrine, Ahmednagar, MH", lat: 19.7667, lon: 74.4764 },
-      { name: "Ahmednagar", sub: "District HQ, Maharashtra", lat: 19.0952, lon: 74.7496 },
+      { name: "Ahilyanagar", sub: "District HQ, Maharashtra (formerly Ahmednagar)", lat: 19.0952, lon: 74.7496 },
       { name: "Sangamner", sub: "Pravara River, Ahmednagar, MH", lat: 19.5772, lon: 74.2086 },
       { name: "Kopargaon", sub: "Godavari Valley, Ahmednagar, MH", lat: 19.8911, lon: 74.4828 },
       { name: "Nashik", sub: "Wine Capital / Kumbh City, MH", lat: 19.9975, lon: 73.7898 },
@@ -1650,20 +1651,20 @@
       // Other Major Regional Centers
       { name: "Solapur", sub: "Textile City, Maharashtra", lat: 17.6599, lon: 75.9064 },
       { name: "Pandharpur", sub: "Vitthal Pilgrimage, Solapur, MH", lat: 17.6775, lon: 75.3268 },
-      { name: "Chhatrapati Sambhaji Nagar (Aurangabad)", sub: "Ajanta-Ellora Gateway, MH", lat: 19.8762, lon: 75.3433 },
+      { name: "Chhatrapati Sambhajinagar", sub: "District HQ; formerly Aurangabad, Maharashtra", lat: 19.8762, lon: 75.3433 },
       { name: "Jalna", sub: "Steel & Seed City, Maharashtra", lat: 19.8347, lon: 75.8816 },
       { name: "Nanded", sub: "Hazur Sahib, Maharashtra", lat: 19.1383, lon: 77.3210 },
       { name: "Nagpur", sub: "Orange City / Zero Mile, MH", lat: 21.1458, lon: 79.0882 },
-      { name: "New Delhi", sub: "National Capital, India", lat: 28.6139, lon: 77.2090 },
-      { name: "Jaipur", sub: "Pink City, Rajasthan", lat: 26.9124, lon: 75.7873 },
-      { name: "Agra", sub: "Taj Mahal City, Uttar Pradesh", lat: 27.1767, lon: 78.0081 },
-      { name: "Bengaluru", sub: "Silicon Valley of India, Karnataka", lat: 12.9716, lon: 77.5946 },
-      { name: "Mysuru", sub: "Palace City, Karnataka", lat: 12.2958, lon: 76.6394 },
-      { name: "Chennai", sub: "Automobile Capital, Tamil Nadu", lat: 13.0827, lon: 80.2707 },
-      { name: "Hyderabad", sub: "Cyberabad / Biryani City, TS", lat: 17.3850, lon: 78.4867 },
-      { name: "Ahmedabad", sub: "Sabarmati City, Gujarat", lat: 23.0225, lon: 72.5714 },
-      { name: "Surat", sub: "Diamond City, Gujarat", lat: 21.1702, lon: 72.8311 },
-      { name: "Panaji / Goa", sub: "Coastal State Capital, Goa", lat: 15.4909, lon: 73.8278 },
+      { region: "other", name: "New Delhi", sub: "National Capital, India", lat: 28.6139, lon: 77.2090 },
+      { region: "other", name: "Jaipur", sub: "Pink City, Rajasthan", lat: 26.9124, lon: 75.7873 },
+      { region: "other", name: "Agra", sub: "Taj Mahal City, Uttar Pradesh", lat: 27.1767, lon: 78.0081 },
+      { region: "other", name: "Bengaluru", sub: "Silicon Valley of India, Karnataka", lat: 12.9716, lon: 77.5946 },
+      { region: "other", name: "Mysuru", sub: "Palace City, Karnataka", lat: 12.2958, lon: 76.6394 },
+      { region: "other", name: "Chennai", sub: "Automobile Capital, Tamil Nadu", lat: 13.0827, lon: 80.2707 },
+      { region: "other", name: "Hyderabad", sub: "Cyberabad / Biryani City, TS", lat: 17.3850, lon: 78.4867 },
+      { region: "other", name: "Ahmedabad", sub: "Sabarmati City, Gujarat", lat: 23.0225, lon: 72.5714 },
+      { region: "other", name: "Surat", sub: "Diamond City, Gujarat", lat: 21.1702, lon: 72.8311 },
+      { region: "other", name: "Panaji / Goa", sub: "Coastal State Capital, Goa", lat: 15.4909, lon: 73.8278 },
 
       // Additional Rural Villages, Talukas & Industrial Hubs
       { name: "Uruli Kanchan", sub: "Naturopathy Ashram, Pune", lat: 18.4878, lon: 74.1333 },
@@ -1687,6 +1688,14 @@
       { name: "Ozar", sub: "HAL Aircraft Hub, Nashik, MH", lat: 20.0983, lon: 73.9483 },
       { name: "Niphad", sub: "Grape Bowl, Nashik, Maharashtra", lat: 20.0833, lon: 74.1167 }
     ];
+
+    // Keep selector ordering deterministic while preserving the same shared place records.
+    // Unmarked records are Maharashtra locations; explicitly tagged records are elsewhere in India.
+    LOCAL_PLACES.sort((a, b) => {
+      const groupA = a.region === "other" ? 1 : 0;
+      const groupB = b.region === "other" ? 1 : 0;
+      return groupA - groupB || a.name.localeCompare(b.name, "en");
+    });
 
     /* Tile sources: limited local cache and online Esri map layers. */
     const TILE_PROVIDERS = {
@@ -2509,28 +2518,46 @@
       selO.innerHTML = '';
       selD.innerHTML = '';
 
-      LOCAL_PLACES.forEach((p, idx) => {
-        const optO = document.createElement('option');
-        optO.value = idx;
-        optO.textContent = p.name + ` (${p.sub.split(',')[0]})`;
-        if (p.name.includes("Mumbai")) optO.selected = true;
-        selO.appendChild(optO);
+      const groups = [
+        { label: "Maharashtra", places: LOCAL_PLACES.filter(p => p.region !== "other") },
+        { label: "Other Indian Cities", places: LOCAL_PLACES.filter(p => p.region === "other") }
+      ];
 
-        const optD = document.createElement('option');
-        optD.value = idx;
-        optD.textContent = p.name + ` (${p.sub.split(',')[0]})`;
-        if (p.name.includes("Pune City")) optD.selected = true;
-        selD.appendChild(optD);
+      groups.forEach(group => {
+        const groupO = document.createElement('optgroup');
+        groupO.label = group.label;
+        const groupD = document.createElement('optgroup');
+        groupD.label = group.label;
+
+        group.places.forEach(p => {
+          const idx = LOCAL_PLACES.indexOf(p);
+          const label = `${p.name} (${p.sub})`;
+
+          const optO = document.createElement('option');
+          optO.value = idx;
+          optO.textContent = label;
+          if (p.name.includes("Mumbai")) optO.selected = true;
+          groupO.appendChild(optO);
+
+          const optD = document.createElement('option');
+          optD.value = idx;
+          optD.textContent = label;
+          if (p.name.includes("Pune City")) optD.selected = true;
+          groupD.appendChild(optD);
+        });
+
+        selO.appendChild(groupO);
+        selD.appendChild(groupD);
       });
 
       const customOptO = document.createElement('option');
       customOptO.value = 'custom';
-      customOptO.textContent = "📍 Custom Selected Pin on Map";
+      customOptO.textContent = "📍 Custom Pin (click map)";
       selO.appendChild(customOptO);
 
       const customOptD = document.createElement('option');
       customOptD.value = 'custom';
-      customOptD.textContent = "📍 Custom Selected Pin on Map";
+      customOptD.textContent = "📍 Custom Pin (click map)";
       selD.appendChild(customOptD);
 
       selO.onchange = e => {
