@@ -149,3 +149,15 @@ For the detailed architecture, project scope, limitations and validation notes, 
 *Built to connect engineering concepts with interactive technology.*
 
 </div>
+
+## 🔬 Calculation & Chemistry Notes
+
+The performance matrix distinguishes fuel quantity units (litres for liquid fuels and kilograms for CNG); it does not rank unlike mass and volume quantities as a single winner. Cost-per-kilometre and specific tailpipe CO₂ comparisons are evaluated independently, with ties shown when values are equal. Single-vehicle X-Ray mode presents a baseline rather than declaring a fleet winner.
+
+Fuel chemical energy input is estimated as fuel consumed multiplied by the configured lower heating value (LHV). This is an input-energy estimate, not measured useful mechanical output. Fuel-property values, thermal-efficiency figures and default pump prices are editable/reference assumptions; CO₂ values are model estimates rather than certified emissions measurements.
+
+The chemistry cards show model-derived CO₂ intensity per unit of LHV energy and atomic H/C ratios. E20 is described as a nominal 20% v/v ethanol–petrol blend; its displayed balanced reaction is a simplified molar surrogate, not a recipe for commercial volume blending. Stoichiometric AFR figures are mass ratios, while reaction equations show pure oxygen for balancing.
+
+Route initialization synchronizes the trip-distance input with the map planner's estimated distance. The route remains a straight-line Haversine estimate with an empirical circuity multiplier, not road-network navigation. Telemetry remains simulated; flow-rate displays convert the model's per-second fuel use into mL/s for liquid fuels or g/s for CNG.
+
+The future roadmap describes proposed work only. ISO 14064-aligned draft reporting is not equivalent to an independently audited or certified GHG inventory or carbon credit.
