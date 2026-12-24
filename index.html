@@ -1347,46 +1347,38 @@
 
           <!-- Tab 4: Standalone Engineering Calculators -->
           <div class="tab-pane" id="tab-calculators">
+            <div class="input-field" style="max-width:320px; margin-bottom:12px;">
+              <label for="qcVehicle">Active Vehicle for Calculators</label>
+              <select id="qcVehicle" style="width:100%; background:var(--bg-surface-elevated); color:var(--text-main); border:1px solid var(--border-subtle); padding:8px; border-radius:var(--radius-sm);">
+                <option value="0">Vehicle A</option>
+              </select>
+              <small id="qcVehicleMeta" style="color:var(--text-muted);">Synced from the selected fleet vehicle.</small>
+            </div>
             <div class="quick-calc-grid">
               <div class="calc-card">
-                <label for="qcDist">Distance & Fuel Used</label>
-                <input id="qcDist" aria-label="Distance in kilometres" type="number" value="150" placeholder="Distance in km">
-                <input id="qcFuel" aria-label="Fuel used in litres or kilograms" type="number" value="7.5" placeholder="Fuel used (L or kg)">
-                <div class="calc-out-box">
-                  <span>Calculated Mileage:</span>
-                  <strong id="qcResMil">20.00 km/unit</strong>
-                </div>
+                <label for="qcDist">Distance & Fuel Input</label>
+                <input id="qcDist" aria-label="Distance travelled in kilometres" type="number" min="0" value="144.5" placeholder="Distance (km)">
+                <input id="qcFuel" aria-label="Fuel consumed in the selected vehicle's unit" type="number" min="0.001" value="6.72" placeholder="Fuel used">
+                <div class="calc-out-box"><span>Calculated Mileage:</span><strong id="qcResMil">—</strong></div>
               </div>
-
               <div class="calc-card">
                 <label for="qcTripDist">Trip Operating Cost</label>
-                <input id="qcTripDist" aria-label="Trip distance in kilometres" type="number" value="120" placeholder="Trip Distance (km)">
-                <input id="qcMil" aria-label="Vehicle mileage" type="number" value="22" placeholder="Vehicle Mileage">
-                <input id="qcPrice" aria-label="Fuel price per unit" type="number" value="104" placeholder="Fuel Price (₹/unit)">
-                <div class="calc-out-box">
-                  <span>Total Trip Cost:</span>
-                  <strong id="qcResCost">₹ 567.27</strong>
-                </div>
+                <input id="qcTripDist" aria-label="Trip distance in kilometres" type="number" min="0" value="120" placeholder="Trip distance (km)">
+                <input id="qcMil" aria-label="Vehicle mileage in kilometres per fuel unit" type="number" min="0.1" value="21.5" placeholder="Mileage">
+                <input id="qcPrice" aria-label="Fuel price in rupees per fuel unit" type="number" min="0" value="104" placeholder="Fuel price (₹ per unit)">
+                <div class="calc-out-box"><span>Total Trip Cost:</span><strong id="qcResCost">—</strong></div>
               </div>
-
               <div class="calc-card">
                 <label for="qcCpkPrice">Cost Per Kilometer (CPK)</label>
-                <input id="qcCpkPrice" aria-label="Fuel price for cost per kilometre calculation" type="number" value="76" placeholder="Fuel Price (₹)">
-                <input id="qcCpkMil" aria-label="Mileage for cost per kilometre calculation" type="number" value="28" placeholder="Mileage (km/unit)">
-                <div class="calc-out-box">
-                  <span>Cost per km:</span>
-                  <strong id="qcResCpk">₹ 2.71 / km</strong>
-                </div>
+                <input id="qcCpkPrice" aria-label="Fuel price in rupees per fuel unit" type="number" min="0" value="104" placeholder="Fuel price (₹ per unit)">
+                <input id="qcCpkMil" aria-label="Mileage in kilometres per fuel unit" type="number" min="0.1" value="21.5" placeholder="Mileage">
+                <div class="calc-out-box"><span>Cost per km:</span><strong id="qcResCpk">—</strong></div>
               </div>
-
               <div class="calc-card">
-                <label for="qcCvFuel">Chemical Energy Yield</label>
-                <input id="qcCvFuel" aria-label="Fuel quantity for energy calculation" type="number" value="10" placeholder="Fuel burned (units)">
-                <input id="qcCvVal" aria-label="Calorific value in megajoules per unit" type="number" value="34.2" placeholder="Calorific Value (MJ/unit)">
-                <div class="calc-out-box">
-                  <span>Gross Energy:</span>
-                  <strong id="qcResEnergy">342.00 MJ</strong>
-                </div>
+                <label for="qcCvFuel">Fuel Chemical Energy Input (LHV)</label>
+                <input id="qcCvFuel" aria-label="Fuel quantity in the selected vehicle's unit" type="number" min="0" value="1" placeholder="Fuel quantity">
+                <input id="qcCvVal" aria-label="Lower heating value in megajoules per fuel unit" type="number" min="0" value="34.2" placeholder="LHV (MJ per unit)" readonly>
+                <div class="calc-out-box"><span>Fuel Energy Input:</span><strong id="qcResEnergy">—</strong></div>
               </div>
             </div>
           </div>
@@ -3289,6 +3281,7 @@
     function refreshAll() {
       syncChassisBadges();
       calculateFleetMetrics();
+      if ($('#qcVehicle')) syncQuickCalcVehicleOptions();
       deployFleet();
       renderViewportHud();
       renderResultsTable();
@@ -3387,6 +3380,41 @@
       }
     };
 
+    function getQuickCalcVehicle() {
+      const index = Number($('#qcVehicle').value) || 0;
+      return STATE.vehicles[index] || STATE.vehicles[0] || null;
+    }
+
+    function syncQuickCalcVehicleOptions() {
+      const select = $('#qcVehicle');
+      const previous = Number(select.value) || 0;
+      select.innerHTML = STATE.vehicles.map((v, i) =>
+        `<option value="${i}">${v.name} — ${v.fuel}</option>`).join('');
+      select.value = String(Math.min(previous, Math.max(0, STATE.vehicles.length - 1)));
+      syncQuickCalcVehicleInputs();
+    }
+
+    function syncQuickCalcVehicleInputs() {
+      const v = getQuickCalcVehicle();
+      if (!v) return;
+      const unit = v.f.unit;
+      $('#qcVehicleMeta').textContent = `${v.name} · ${v.fuel} · mileage in km/${unit} · fuel price in ₹/${unit}`;
+      $('#qcFuel').placeholder = `Fuel used (${unit})`;
+      $('#qcMil').placeholder = `Mileage (km/${unit})`;
+      $('#qcPrice').placeholder = `Fuel price (₹/${unit})`;
+      $('#qcCpkPrice').placeholder = `Fuel price (₹/${unit})`;
+      $('#qcCpkMil').placeholder = `Mileage (km/${unit})`;
+      $('#qcCvFuel').placeholder = `Fuel quantity (${unit})`;
+      $('#qcCvVal').value = v.f.cv;
+      $('#qcCvVal').placeholder = `LHV (MJ/${unit})`;
+      $('#qcMil').value = v.mileage;
+      $('#qcPrice').value = v.price;
+      $('#qcCpkMil').value = v.mileage;
+      $('#qcCpkPrice').value = v.price;
+      $('#qcFuel').value = ($('#qcDist').value / v.mileage).toFixed(3);
+      updateQuickCalcs();
+    }
+
     function updateQuickCalcs() {
       const readNumber = selector => {
         const value = $(selector).value.trim();
@@ -3394,12 +3422,11 @@
         const number = Number(value);
         return Number.isFinite(number) ? number : null;
       };
+      const v = getQuickCalcVehicle();
       const d = readNumber('#qcDist');
       const f = readNumber('#qcFuel');
-      const validDistance = d !== null && d >= 0;
-      const validFuel = f !== null && f > 0;
-      $('#qcResMil').textContent = validDistance && validFuel
-        ? (d / f).toFixed(2) + ' km/unit' : '—';
+      $('#qcResMil').textContent = d !== null && d >= 0 && f !== null && f > 0
+        ? (d / f).toFixed(2) + (v ? ' km/' + v.f.unit : '') : '—';
 
       const td = readNumber('#qcTripDist');
       const m = readNumber('#qcMil');
@@ -3413,11 +3440,12 @@
         ? '₹' + (cp / cm).toFixed(2) + '/km' : '—';
 
       const fUsed = readNumber('#qcCvFuel');
-      const cvVal = readNumber('#qcCvVal');
-      $('#qcResEnergy').textContent = fUsed !== null && fUsed >= 0 && cvVal !== null && cvVal >= 0
+      const cvVal = v ? v.f.cv : null;
+      $('#qcResEnergy').textContent = fUsed !== null && fUsed >= 0 && cvVal !== null
         ? (fUsed * cvVal).toFixed(2) + ' MJ' : '—';
     }
-    ['#qcDist', '#qcFuel', '#qcTripDist', '#qcMil', '#qcPrice', '#qcCpkPrice', '#qcCpkMil', '#qcCvFuel', '#qcCvVal'].forEach(id => {
+    $('#qcVehicle').addEventListener('change', syncQuickCalcVehicleInputs);
+    ['#qcDist', '#qcFuel', '#qcTripDist', '#qcMil', '#qcPrice', '#qcCpkPrice', '#qcCpkMil', '#qcCvFuel'].forEach(id => {
       $(id).addEventListener('input', updateQuickCalcs);
     });
 
