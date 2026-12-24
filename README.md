@@ -164,4 +164,6 @@ The place selectors are alphabetically grouped into Maharashtra and other Indian
 
 The future roadmap describes proposed work only. ISO 14064-aligned draft reporting is not equivalent to an independently audited or certified GHG inventory or carbon credit.
 
+Fleet presets now restore the inactive third and fourth vehicle slots when a two-vehicle preset is selected, so switching back to a four-vehicle deployment does not expose stale hidden values. The fleet panel includes a **Reset Fleet Defaults** control, and vehicle fields identify Vehicle 1–4 with mileage and fuel-price units. Selecting or editing a custom fleet marks the preset selector as **Custom Fleet Configuration**.
+
 The standalone engineering calculators now select an active vehicle from the current fleet. Mileage, trip-cost and cost-per-kilometre fields use that vehicle's fuel unit (km/L or km/kg and ₹/L or ₹/kg); the energy calculator reads the selected fuel's LHV directly from the same fuel-property database, preventing liquid-volume and CNG-mass units from being mixed. Calculator outputs remain independent estimates based on the entered values.
