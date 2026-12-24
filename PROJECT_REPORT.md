@@ -49,7 +49,7 @@ The application compares five fuel categories:
 - Liquefied Petroleum Gas (LPG)
 - E20 petrol blend
 
-Displayed values include estimated fuel use, operating cost, carbon-dioxide output, energy and air–fuel ratio. Results depend on the configured mileage, fuel-price and fuel-property assumptions in the application. They should be treated as educational estimates, not certified emissions results or current market quotations.
+Displayed values include estimated fuel use, operating cost, carbon-dioxide output, energy and air–fuel ratio. Petrol, diesel, LPG and CNG tailpipe CO₂ factors are based on the IPCC 2006 road-transport defaults (Volume 2, Chapter 3, Table 3.2.1), converted from kg/TJ to the displayed fuel unit using the configured LHV. Representative liquid-fuel LHV values are derived from net-calorific values and the configured densities; actual fuel composition varies. E20 uses a published representative LHV (30.6 MJ/L) and stoichiometric AFR (13.3:1); its total tailpipe CO₂ estimate includes ethanol-derived biogenic carbon, which is reported separately from fossil CO₂ in GHG inventories. Results depend on mileage, fuel-price and fuel-property assumptions and are educational estimates, not certified emissions results or current market quotations.
 
 ### 2.4 Engineering calculators and learning material
 
@@ -117,7 +117,14 @@ A local server is recommended instead of opening the HTML file directly, because
 - Search results and place coordinates in the embedded gazetteer are a curated sample, not a complete authoritative geographic database.
 - Browser, screen-size and graphics-hardware differences may affect rendering and performance.
 
-## 7. Recommended validation before a formal demonstration
+## 7. Reference basis
+
+- [IPCC 2006 Guidelines, Volume 2, Chapter 3 — Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), especially Table 3.2.1 for road-transport default CO₂ emission factors.
+- [Investigation on Blending Effects of Gasoline Fuel with Ethanol and Other Oxygenates](https://www.mdpi.com/1996-1073/12/10/1845), which reports representative E20 density, LHV and stoichiometric air–fuel ratio values.
+
+The reference values are not universal fuel specifications. For formal engineering or GHG reporting, use current country-specific fuel data and the methodology required by the relevant standard.
+
+## 8. Recommended validation before a formal demonstration
 
 - Test the 3D scene, camera controls, fleet presets, pause/resume and replay in the target browser.
 - Test each map layer with and without internet connectivity.
@@ -130,6 +137,6 @@ A local server is recommended instead of opening the HTML file directly, because
 
 **Verification scope:** this report is based on a static review of repository files and code. It does not claim that every interaction has been tested on physical devices or across all browsers.
 
-## 8. Project conclusion
+## 9. Project conclusion
 
 AERO-CHEM is an interdisciplinary educational prototype connecting automotive visualization, engineering chemistry, fuel-cost analysis and basic geographic calculations. Its main value is demonstrating how these subjects can be integrated into a single interactive web application while making the assumptions and limitations of its simulations clear.
