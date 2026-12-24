@@ -1272,6 +1272,7 @@
 
         <!-- Fuel Consumption Breakdown for this Route -->
         <div class="section-title">Estimated Route Fuel Consumption & Costs by Fuel Type</div>
+        <p class="section-subtitle">Illustrative comparison using fixed reference mileage for each fuel type and the configured default fuel prices. Actual vehicle results vary. CO₂ values are estimated tailpipe totals.</p>
         <div class="route-fuel-grid" id="routeFuelGrid">
           <!-- Populated dynamically based on calculated distance -->
         </div>
@@ -2240,7 +2241,8 @@
     function calculateFleetMetrics() {
       const activeKeys = KEYS.slice(0, STATE.numVehicles);
       STATE.vehicles = activeKeys.map((k, i) => {
-        const fuelKey = $('#fuel' + k).value;
+        const requestedFuelKey = $('#fuel' + k).value;
+        const fuelKey = Object.prototype.hasOwnProperty.call(FUELS, requestedFuelKey) ? requestedFuelKey : 'Petrol';
         const rawMil = parseFloat($('#mil' + k).value);
         const rawPri = parseFloat($('#pri' + k).value);
         return {
@@ -2249,22 +2251,22 @@
           type: $('#type' + k).value,
           fuel: fuelKey,
           f: FUELS[fuelKey],
-          mileage: (!isNaN(rawMil) && rawMil >= 0.1) ? rawMil : 20,
-          price: (!isNaN(rawPri) && rawPri >= 0.1) ? rawPri : 100
+          mileage: (Number.isFinite(rawMil) && rawMil >= 0.1) ? rawMil : 20,
+          price: (Number.isFinite(rawPri) && rawPri >= 0.1) ? rawPri : 100
         };
       });
 
       const rawParam = parseFloat($('#inputMainParam').value);
-      const dist = (!isNaN(rawParam) && rawParam >= 1) ? rawParam : 120;
+      const dist = (Number.isFinite(rawParam) && rawParam >= 1) ? rawParam : 120;
       const rawTrips = parseInt($('#inputTrips').value, 10);
-      const trips = (!isNaN(rawTrips) && rawTrips >= 1) ? rawTrips : 1;
+      const trips = (Number.isFinite(rawTrips) && rawTrips >= 1) ? rawTrips : 1;
       STATE.tripsPerMonth = trips;
       if (STATE.mode === 'trip') STATE.distance = dist;
       else STATE.budget = dist;
 
       STATE.metrics = STATE.vehicles.map(v => {
         const cpk = v.price / v.mileage;
-        const kmReached = STATE.mode === 'trip' ? dist : (dist / cpk);
+        const kmReached = STATE.mode === 'trip' ? dist : (cpk > 0 ? dist / cpk : 0);
         const fuelConsumed = kmReached / v.mileage;
         const tripCost = fuelConsumed * v.price;
         const totalCost = tripCost * (STATE.mode === 'trip' ? trips : 1);
@@ -3029,7 +3031,7 @@
           </div>
           <div class="f-qty">${fuelUsed.toFixed(2)} <span style="font-size:0.8rem; font-weight:600;">${f.unit}</span></div>
           <div class="f-cost">₹ ${tripCost.toFixed(2)}</div>
-          <div class="f-co2">CO₂: ${co2Kg.toFixed(2)} kg</div>
+          <div class="f-co2">Tailpipe CO₂: ${co2Kg.toFixed(2)} kg</div>
         `;
         container.appendChild(card);
       });
