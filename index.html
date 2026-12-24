@@ -1402,13 +1402,13 @@
                 </div>
                 <h4 class="scope-title">Live OBD-II & CAN-Bus Telemetry Stream</h4>
                 <p class="scope-desc">
-                  Direct hardware interfacing with vehicle Electronic Control Units (ECU) via ELM327 Bluetooth/WiFi dongles or ESP32 CAN transceivers. Streams real-world Mass Airflow (MAF), Manifold Absolute Pressure (MAP), λ Oxygen sensor ratios, and Short-Term Fuel Trim (STFT) straight into the live WebGL X-Ray engine.
+                  Proposed integration with vehicle ECUs through OBD-II using ISO 15765-4 (CAN), a compatible ELM327 adapter, or an ESP32 BLE bridge (companion firmware). Future data may include Mass Air Flow (MAF) on MAF-equipped vehicles or speed-density estimates using Manifold Absolute Pressure (MAP), oxygen-sensor lambda (λ) air–fuel equivalence ratio, and Short-Term Fuel Trim (STFT). Web Bluetooth is not natively supported by Safari on iOS; Wi-Fi ELM327 adapters may require a local WebSocket/HTTP bridge.
                 </p>
                 <div class="scope-tech-pills">
                   <span class="scope-pill">ELM327 OBD-II</span>
-                  <span class="scope-pill">CAN-Bus ISO 15765</span>
-                  <span class="scope-pill">Web Bluetooth API</span>
-                  <span class="scope-pill">ESP32 Firmware</span>
+                  <span class="scope-pill">CAN / ISO 15765-4</span>
+                  <span class="scope-pill">Web Bluetooth (browser support varies)</span>
+                  <span class="scope-pill">ESP32 BLE Bridge (Companion Firmware)</span>
                 </div>
               </div>
 
@@ -1419,12 +1419,12 @@
                 </div>
                 <h4 class="scope-title">Hydrogen (H₂-ICE) & Fuel Cell (FCEV) Expansion</h4>
                 <p class="scope-desc">
-                  Extending the combustion chemistry engine to model zero-carbon Direct Hydrogen Injection (2 H₂ + O₂ → 2 H₂O) and Proton Exchange Membrane (PEM) Fuel Cells with electrochemical Gibbs free energy equations (ΔG = -nFE), plus advanced B100 Algae Biodiesel and Flex-Fuel E85 maps.
+                  Extending the chemistry model to hydrogen internal-combustion engines (H₂-ICE), which have no fuel-derived tailpipe CO₂ but can produce thermal NOₓ, and Proton Exchange Membrane (PEM) fuel cells using ΔG° = −nFE° (with Nernst corrections away from standard conditions). Distinguishes compressed gaseous hydrogen (CGH₂, commonly 350/700 bar) from liquid hydrogen (LH₂, including boil-off management), B100 biodiesel from hydrogen pathways, and E85 cold-start/material-compatibility needs.
                 </p>
                 <div class="scope-tech-pills">
-                  <span class="scope-pill">Hydrogen Cryo/Gas</span>
+                  <span class="scope-pill">CGH₂ 350/700 bar · LH₂</span>
                   <span class="scope-pill">PEM Fuel Cells</span>
-                  <span class="scope-pill">Gibbs Free Energy</span>
+                  <span class="scope-pill">ΔG° = −nFE° / Nernst</span>
                   <span class="scope-pill">Flex-Fuel E85</span>
                 </div>
               </div>
@@ -1436,7 +1436,7 @@
                 </div>
                 <h4 class="scope-title">3D Topographical DEM Elevation & Ghat Gradients</h4>
                 <p class="scope-desc">
-                  Integrating Digital Elevation Models (SRTM 30m / ISRO Bhuvan DEM) into the offline map engine. Factors in slope incline angle (θ), gravitational drag (Fg = mg·sinθ), and compression/exhaust engine braking for conventional internal-combustion vehicles along steep mountain corridors like Khandala Ghat, Wai Pasarni, and Mahabaleshwar.
+                  Integrating Digital Elevation Models (SRTM 30 m / ISRO Bhuvan DEM) into the map engine. Models grade resistance from slope angle (θ), with Fg = mg·sinθ acting along the road grade, and compression/exhaust engine braking for conventional internal-combustion vehicles on steep corridors such as Khandala Ghat, Pasarni Ghat (Wai–Panchgani road), and Mahabaleshwar. DEM smoothing and validation are especially important around steep hairpins.
                 </p>
                 <div class="scope-tech-pills">
                   <span class="scope-pill">SRTM / Bhuvan DEM</span>
@@ -1451,13 +1451,13 @@
                   <span class="scope-tag">AI & Machine Learning</span>
                   <span class="scope-phase">Roadmap 2.3</span>
                 </div>
-                <h4 class="scope-title">Neural Fuel Consumption & Driver Behavior Profiling</h4>
+                <h4 class="scope-title">Machine-Learning Fuel Consumption & Driver Behaviour Profiling</h4>
                 <p class="scope-desc">
-                  Deploying browser-deployed machine-learning models (for example, TensorFlow.js or ONNX Runtime Web) trained on real trip datasets. Predicts energy consumption by analyzing driver aggression index, aggressive throttle transients, gear shifting cadence, headwind vectors, and ambient atmospheric density (ρ_air).
+                  Deploying browser-based machine-learning models (for example, TensorFlow.js or ONNX Runtime Web) trained on validated trip datasets. Model options may include neural networks and tree-based methods such as XGBoost. Predictions can consider driver behaviour, sharp throttle transients, gear-shift cadence, relative airspeed (v_rel), and air density (ρ_air), which affects both aerodynamic drag and intake-air mass.
                 </p>
                 <div class="scope-tech-pills">
                   <span class="scope-pill">TensorFlow.js</span>
-                  <span class="scope-pill">LSTM / XGBoost</span>
+                  <span class="scope-pill">Neural models / tree-based XGBoost</span>
                   <span class="scope-pill">Driver Aggression Index</span>
                   <span class="scope-pill">Ambient Aerodynamics</span>
                 </div>
@@ -1470,12 +1470,12 @@
                 </div>
                 <h4 class="scope-title">Autonomous Vehicle Platooning & Slipstream CFD</h4>
                 <p class="scope-desc">
-                  Simulating multi-vehicle aerodynamic drafting (slipstreaming) where trailing vehicles experience up to 20–30% lower aerodynamic drag coefficients (Cd). Evaluates commercial fleet platooning along the Mumbai-Pune Expressway to optimize multi-vehicle convoy fuel efficiency.
+                  Simulating multi-vehicle aerodynamic drafting (slipstreaming) using an effective drag coefficient (C_d,eff); any drag-reduction percentage depends on vehicle geometry, spacing and speed and must be validated. Future V2V / V2X telematics could evaluate platooning on the approximately 94.5 km controlled-access Mumbai–Pune Expressway segment, not the full city-centre-to-city-centre route.
                 </p>
                 <div class="scope-tech-pills">
-                  <span class="scope-pill">CFD Wake Modeling</span>
+                  <span class="scope-pill">Lookup-Table Wake Model (CFD-Calibrated)</span>
                   <span class="scope-pill">Aerodynamic Drafting</span>
-                  <span class="scope-pill">V2X Telematics</span>
+                  <span class="scope-pill">V2V / V2X Telematics</span>
                   <span class="scope-pill">Fleet Platooning</span>
                 </div>
               </div>
@@ -1707,12 +1707,12 @@
       },
       esri_streets: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        attribution: 'Esri World Street Map · No API key required',
+        attribution: 'Tiles &copy; Esri World Street Map · No API key required',
         maxZoom: 19
       },
       esri_satellite: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        attribution: 'Esri World Imagery · No API key required',
+        attribution: 'Imagery &copy; Esri World Imagery · No API key required',
         maxZoom: 19
       }
     };
