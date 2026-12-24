@@ -1000,9 +1000,9 @@
         <div class="section-title">Industry Benchmarks & Presets</div>
         <div class="preset-select-wrap">
           <select id="presetSelect" aria-label="Choose an industry benchmark preset">
-            <option value="dual_hatchback">Duel: Hatchback (Petrol) vs Sedan (CNG)</option>
-            <option value="suv_vs_bike">Fleet: Diesel SUV vs Commuter Bike (Petrol)</option>
-            <option value="e20_flex">Biofuel Trial: Pure Petrol vs E20 Flex-Fuel</option>
+            <option value="dual_hatchback">Petrol vs CNG</option>
+            <option value="suv_vs_bike">Diesel SUV vs Petrol Bike</option>
+            <option value="e20_flex">Petrol vs E20 Blend</option>
             <option value="four_quad">4-Fleet Benchmark (Petrol, Diesel, CNG, LPG)</option>
             <option value="custom">Custom Fleet Configuration</option>
           </select>
@@ -1035,7 +1035,7 @@
             <span>Trip Distance</span>
           </label>
           <div class="input-with-unit">
-            <input id="inputMainParam" aria-label="Trip distance or budget" type="number" step="any" value="148.5" min="1" max="50000">
+            <input id="inputMainParam" aria-label="Trip distance or budget" type="number" step="any" value="144.5" min="1" max="50000">
             <span class="unit" id="unitMainParam">km</span>
           </div>
         </div>
@@ -1173,14 +1173,14 @@
               <span>Powertrain X-Ray: ACTIVE</span>
             </button>
             <button class="hud-btn" id="btnSimPause">Pause</button>
-            <button class="hud-btn" id="btnSimSpeed">1.0x</button>
+            <button class="hud-btn" id="btnSimSpeed" title="Simulation speed: 1.0×. Click to cycle speed.">1.0x</button>
           </div>
 
           <select class="telemetry-cam-select" id="camSelect" aria-label="Select viewport camera angle" title="Select Viewport Camera Angle">
-            <option value="chase">Camera: Dynamic Chase View</option>
-            <option value="side">Camera: Cinematic Side Elevation</option>
-            <option value="engine">Camera: Powertrain Macro (X-Ray)</option>
-            <option value="drone">Camera: Overhead Drone Radar</option>
+            <option value="chase">Dynamic Chase View</option>
+            <option value="side">Cinematic Side Elevation</option>
+            <option value="engine">Powertrain Macro (X-Ray)</option>
+            <option value="drone">Overhead Drone Radar</option>
           </select>
         </div>
 
@@ -1276,7 +1276,7 @@
             <span class="gauge-value" id="valLeadSpeed">0.0</span>
             <span class="gauge-unit">km/h</span>
           </div>
-          <div class="gauge-sub" id="lblLeadGear">Gear: 1 | 1200 RPM</div>
+          <div class="gauge-sub" id="lblLeadGear">Gear: N | 800 RPM</div>
         </div>
 
         <div class="gauge-block">
@@ -1285,11 +1285,11 @@
             <span class="gauge-value" id="valFuelFlow">0.00</span>
             <span class="gauge-unit">mL/s</span>
           </div>
-          <div class="gauge-sub">Instantaneous Mass Flux</div>
+          <div class="gauge-sub">Instantaneous Flow Rate</div>
         </div>
 
         <div class="gauge-block">
-          <div class="gauge-label">CO₂ Emission Intensity</div>
+          <div class="gauge-label">CO₂ Emission Rate</div>
           <div class="gauge-val-group">
             <span class="gauge-value" id="valCo2Rate">0.00</span>
             <span class="gauge-unit">g/s</span>
@@ -1349,7 +1349,7 @@
           <div class="tab-pane" id="tab-calculators">
             <div class="quick-calc-grid">
               <div class="calc-card">
-                <label for="qcDist">Distance & Fuel Input</label>
+                <label for="qcDist">Distance & Fuel Used</label>
                 <input id="qcDist" aria-label="Distance in kilometres" type="number" value="150" placeholder="Distance in km">
                 <input id="qcFuel" aria-label="Fuel used in litres or kilograms" type="number" value="7.5" placeholder="Fuel used (L or kg)">
                 <div class="calc-out-box">
@@ -1398,7 +1398,7 @@
               <div class="scope-card" style="--card-accent: var(--accent-cyan);">
                 <div class="scope-header">
                   <span class="scope-tag">Telemetry Hardware</span>
-                  <span class="scope-phase">Phase 2.0</span>
+                  <span class="scope-phase">Roadmap 2.0</span>
                 </div>
                 <h4 class="scope-title">Live OBD-II & CAN-Bus Telemetry Stream</h4>
                 <p class="scope-desc">
@@ -1415,7 +1415,7 @@
               <div class="scope-card" style="--card-accent: var(--accent-green);">
                 <div class="scope-header">
                   <span class="scope-tag">Clean Chemical Energy</span>
-                  <span class="scope-phase">Phase 2.1</span>
+                  <span class="scope-phase">Roadmap 2.1</span>
                 </div>
                 <h4 class="scope-title">Hydrogen (H₂-ICE) & Fuel Cell (FCEV) Expansion</h4>
                 <p class="scope-desc">
@@ -1432,11 +1432,11 @@
               <div class="scope-card" style="--card-accent: var(--accent-amber);">
                 <div class="scope-header">
                   <span class="scope-tag">GIS Elevation Physics</span>
-                  <span class="scope-phase">Phase 2.2</span>
+                  <span class="scope-phase">Roadmap 2.2</span>
                 </div>
                 <h4 class="scope-title">3D Topographical DEM Elevation & Ghat Gradients</h4>
                 <p class="scope-desc">
-                  Integrating Digital Elevation Models (SRTM 30m / ISRO Bhuvan DEM) into the offline map engine. Factors in slope incline angle (θ), gravitational drag (Fg = mg·sinθ), and regenerative engine braking dynamics along steep mountain corridors like Khandala Ghat, Wai Pasarni, and Mahabaleshwar.
+                  Integrating Digital Elevation Models (SRTM 30m / ISRO Bhuvan DEM) into the offline map engine. Factors in slope incline angle (θ), gravitational drag (Fg = mg·sinθ), and compression/exhaust engine braking for conventional internal-combustion vehicles along steep mountain corridors like Khandala Ghat, Wai Pasarni, and Mahabaleshwar.
                 </p>
                 <div class="scope-tech-pills">
                   <span class="scope-pill">SRTM / Bhuvan DEM</span>
@@ -1449,11 +1449,11 @@
               <div class="scope-card" style="--card-accent: var(--accent-purple);">
                 <div class="scope-header">
                   <span class="scope-tag">AI & Machine Learning</span>
-                  <span class="scope-phase">Phase 2.3</span>
+                  <span class="scope-phase">Roadmap 2.3</span>
                 </div>
                 <h4 class="scope-title">Neural Fuel Consumption & Driver Behavior Profiling</h4>
                 <p class="scope-desc">
-                  Deploying browser-native neural networks (TensorFlow.js / ONNX) trained on real trip datasets. Predicts energy consumption by analyzing driver aggression index, aggressive throttle transients, gear shifting cadence, headwind vectors, and ambient atmospheric density (ρ_air).
+                  Deploying browser-deployed machine-learning models (for example, TensorFlow.js or ONNX Runtime Web) trained on real trip datasets. Predicts energy consumption by analyzing driver aggression index, aggressive throttle transients, gear shifting cadence, headwind vectors, and ambient atmospheric density (ρ_air).
                 </p>
                 <div class="scope-tech-pills">
                   <span class="scope-pill">TensorFlow.js</span>
@@ -1466,7 +1466,7 @@
               <div class="scope-card" style="--card-accent: #00e5ff;">
                 <div class="scope-header">
                   <span class="scope-tag">Aerodynamics & V2X</span>
-                  <span class="scope-phase">Phase 2.4</span>
+                  <span class="scope-phase">Roadmap 2.4</span>
                 </div>
                 <h4 class="scope-title">Autonomous Vehicle Platooning & Slipstream CFD</h4>
                 <p class="scope-desc">
@@ -1483,11 +1483,11 @@
               <div class="scope-card" style="--card-accent: #ff6d00;">
                 <div class="scope-header">
                   <span class="scope-tag">Green Auditing & ESG</span>
-                  <span class="scope-phase">Phase 2.5</span>
+                  <span class="scope-phase">Roadmap 2.5</span>
                 </div>
                 <h4 class="scope-title">Carbon Credit Ledger & Corporate ESG Audit Reporting</h4>
                 <p class="scope-desc">
-                  Automated generation of tamper-proof ISO 14064 greenhouse gas audit certificates for logistics operators. Tracks exact Scope 1 emissions saved by adopting CNG or Bio-Ethanol E20, and calculates verifiable monetary carbon offset credits based on carbon registry pricing.
+                  Generate ISO 14064-aligned draft greenhouse-gas reports using estimated (Tier 1) Scope 1 emissions and stated assumptions. Keep emissions estimates separate from voluntary offset projects or credits registered through programs such as Verra or Gold Standard. Model E20 as a 20% v/v ethanol–petrol blend and provide client-side PDF export; reports are not automatically audited, certified or tamper-proof.
                 </p>
                 <div class="scope-tech-pills">
                   <span class="scope-pill">ISO 14064 Standards</span>
@@ -1509,7 +1509,7 @@
 
   <footer class="system-footer">
     <div>AERO-CHEM Integrated Powertrain & Combustion Laboratory • Engineering Chemistry + IT Mini Project</div>
-    <div>Esri Online Map Layers • Limited Offline Cache • Three.js WebGL</div>
+    <div>Esri Online Map Layers • Regional Offline Cache • Three.js WebGL</div>
   </footer>
 
   <!-- Local Offline Three.js Library -->
@@ -1535,7 +1535,8 @@
         eq: "2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O",
         chem_name: "Iso-octane (C₈H₁₈)",
         mol_mass: 114.23,
-        note: "Commercial gasoline is a blend of C4-C12 hydrocarbons; octane is the standard stoichiometric surrogate."
+        hC: "2.25",
+        note: "Commercial gasoline is a blend of hydrocarbons. Iso-octane (2,2,4-trimethylpentane) is the stoichiometric surrogate; n-octane has a research octane number (RON) of 0."
       },
       Diesel: {
         unit: 'L',
@@ -1548,7 +1549,8 @@
         eq: "C₁₂H₂₆ + 18.5 O₂ → 12 CO₂ + 13 H₂O",
         chem_name: "Dodecane (C₁₂H₂₆)",
         mol_mass: 170.33,
-        note: "Compression-ignition cycle with lean combustion. Higher energy density per litre compared to petrol."
+        hC: "2.17",
+        note: "Diesel is a variable C10–C20 hydrocarbon blend. It uses compression ignition and typically operates lean; the modelled CO₂ factor per litre is higher than petrol (2.68 vs 2.31 kg/L). Actual operating AFR varies with load."
       },
       CNG: {
         unit: 'kg',
@@ -1561,7 +1563,8 @@
         eq: "CH₄ + 2 O₂ → CO₂ + 2 H₂O",
         chem_name: "Methane (CH₄)",
         mol_mass: 16.04,
-        note: "Highest hydrogen-to-carbon ratio (H/C = 4), releasing the lowest CO₂ per Megajoule of heat released."
+        hC: "4.00",
+        note: "Modelled as pure methane (CH₄; 2.744 kg CO₂/kg, rounded here to 2.75). CNG is commonly used in bi-fuel retrofits and is dispensed by mass in kilograms."
       },
       LPG: {
         unit: 'L',
@@ -1574,7 +1577,8 @@
         eq: "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O",
         chem_name: "Propane (C₃H₈)",
         mol_mass: 44.10,
-        note: "Commercial LPG is a liquefied pressurized blend of Propane and Butane."
+        hC: "2.67",
+        note: "The displayed C₃H₈ equation is a propane surrogate; 25.3 MJ/L is a liquid-volume reference. Commercial LPG is a pressurized propane/butane blend, commonly used in bi-fuel retrofits and dispensed in litres."
       },
       E20: {
         unit: 'L',
@@ -1587,7 +1591,8 @@
         eq: "0.8 C₈H₁₈ + 0.2 C₂H₅OH + 10.6 O₂ → 6.8 CO₂ + 7.8 H₂O",
         chem_name: "Gasoline (80%) + Bio-Ethanol (20%)",
         mol_mass: 100.59,
-        note: "Ethanol adds oxygen molecules into the fuel, promoting complete combustion and higher knock resistance (RON 98+)."
+        hC: "≈2.29*",
+        note: "E20 is a nominal 20% v/v ethanol–petrol blend. Oxygen is chemically bonded in ethanol, not present as free oxygen molecules. The displayed equation is an 80:20 molar surrogate, not the commercial volume-blending recipe; octane depends on the base gasoline and blend specification."
       }
     };
 
@@ -1702,12 +1707,12 @@
       },
       esri_streets: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        attribution: 'Tiles &copy; Esri World Street Map (Zero-API)',
+        attribution: 'Esri World Street Map · No API key required',
         maxZoom: 19
       },
       esri_satellite: {
         url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        attribution: 'Imagery &copy; Esri World Imagery (Zero-API)',
+        attribution: 'Esri World Imagery · No API key required',
         maxZoom: 19
       }
     };
@@ -1719,7 +1724,7 @@
       activeView: 'sim',
       numVehicles: 2,
       mode: 'trip',
-      distance: 148.5,
+      distance: 144.5,
       budget: 500,
       tripsPerMonth: 1,
       isXray: true,
@@ -1736,7 +1741,7 @@
       // Map Route State
       routeOrigin: { lat: 18.9220, lon: 72.8347, name: "Mumbai (Fort / Colaba)" },
       routeDest:   { lat: 18.5204, lon: 73.8567, name: "Pune City" },
-      routeDistanceKm: 148.5,
+      routeDistanceKm: 144.5,
       currentTileLayerKey: 'esri_streets'
     };
 
@@ -2298,8 +2303,8 @@
 
       leadSpeedKmh = Math.sin(smoothProgress * Math.PI) * 115.0;
       if (STATE.progress >= 1.0) leadSpeedKmh = 0;
-      leadRpm = 1000 + (leadSpeedKmh * 38) % 3200 + (leadSpeedKmh > 80 ? 1200 : 800);
-      leadGear = leadSpeedKmh < 15 ? 1 : (leadSpeedKmh < 40 ? 2 : (leadSpeedKmh < 70 ? 3 : (leadSpeedKmh < 95 ? 4 : 5)));
+      leadRpm = leadSpeedKmh < 0.5 ? 800 : 1000 + (leadSpeedKmh * 38) % 3200 + (leadSpeedKmh > 80 ? 1200 : 800);
+      leadGear = leadSpeedKmh < 0.5 ? 'N' : (leadSpeedKmh < 15 ? 1 : (leadSpeedKmh < 40 ? 2 : (leadSpeedKmh < 70 ? 3 : (leadSpeedKmh < 95 ? 4 : 5))));
 
       for (let i = 0; i < STATE.numVehicles; i++) {
         const vMesh = vehicleMeshes[i];
@@ -2377,11 +2382,12 @@
       $('#lblLeadGear').textContent = `Gear: ${leadGear} | ${Math.round(leadRpm)} RPM`;
 
       if (STATE.metrics[0]) {
-        const instFuelRate = (leadSpeedKmh / STATE.vehicles[0].mileage) / 3.6;
-        $('#valFuelFlow').textContent = Math.max(0, instFuelRate).toFixed(2);
+        const instFuelRatePerSecond = (leadSpeedKmh / STATE.vehicles[0].mileage) / 3.6;
+        // Convert L/s or kg/s to mL/s or g/s for display.
+        $('#valFuelFlow').textContent = Math.max(0, instFuelRatePerSecond * 1000).toFixed(2);
         $('#valFuelFlow').nextElementSibling.textContent = STATE.vehicles[0].f.unit === 'kg' ? 'g/s' : 'mL/s';
-        const instCo2 = instFuelRate * STATE.vehicles[0].f.co2_factor;
-        $('#valCo2Rate').textContent = Math.max(0, instCo2).toFixed(2);
+        const instCo2GramsPerSecond = instFuelRatePerSecond * STATE.vehicles[0].f.co2_factor * 1000;
+        $('#valCo2Rate').textContent = Math.max(0, instCo2GramsPerSecond).toFixed(2);
         $('#valThermalEff').textContent = STATE.vehicles[0].f.thermal_eff.toFixed(1);
       }
 
@@ -2445,7 +2451,7 @@
       const co2 = fuelUsed * v.f.co2_factor * reportingMultiplier;
 
       card.querySelector('.val-dist').textContent = vehKm.toFixed(1) + ' km';
-      card.querySelector('.val-cost').textContent = '₹ ' + cost.toFixed(1);
+      card.querySelector('.val-cost').textContent = '₹' + cost.toFixed(2);
       card.querySelector('.val-co2').textContent = co2.toFixed(2) + ' kg';
 
       const progressPct = STATE.mode === 'trip'
@@ -2928,6 +2934,11 @@
       );
 
       STATE.routeDistanceKm = Math.max(1, highwayKm);
+      // The selected map route is the source of truth for the initial trip distance.
+      if (STATE.mode === 'trip') {
+        $('#inputMainParam').value = STATE.routeDistanceKm.toFixed(1);
+        STATE.distance = STATE.routeDistanceKm;
+      }
       $('#mapRouteDistText').textContent = STATE.routeDistanceKm.toFixed(1) + ' km';
 
       const totalHours = STATE.routeDistanceKm / 65.0;
@@ -3065,7 +3076,7 @@
         card.innerHTML = `
           <div class="tele-card-title">
             <span>${v ? v.name : 'Vehicle ' + k} (${v ? v.fuel : ''})</span>
-            <span class="val-cost" style="font-family: var(--font-mono);">₹ 0.0</span>
+            <span class="val-cost" style="font-family: var(--font-mono);">₹0.00</span>
           </div>
           <div class="tele-metrics">
             <span>Dist: <strong class="val-dist">0.0 km</strong></span>
@@ -3081,60 +3092,60 @@
       const trips = STATE.tripsPerMonth;
       const metrics = STATE.metrics;
       if (!metrics || metrics.length === 0) return;
-
-      let h = `<thead><tr><th>Engineering Metric</th>`;
-      STATE.vehicles.forEach(v => {
-        h += `<th>${v.name} <small>(${v.fuel})</small></th>`;
-      });
-      h += `</tr></thead><tbody>`;
-
+      const activeCount = Math.min(STATE.numVehicles, metrics.length);
+      const activeMetrics = metrics.slice(0, activeCount);
+      const activeVehicles = STATE.vehicles.slice(0, activeCount);
+      const winners = (values, direction = 'min') => {
+        const valid = values.map((value, index) => ({ value, index })).filter(x => Number.isFinite(x.value));
+        if (!valid.length) return [];
+        const target = direction === 'min' ? Math.min(...valid.map(x => x.value)) : Math.max(...valid.map(x => x.value));
+        const tolerance = Math.max(1e-9, Math.abs(target) * 1e-6);
+        return valid.filter(x => Math.abs(x.value - target) <= tolerance).map(x => x.index);
+      };
+      const costWinners = winners(activeMetrics.map(m => m.cpk));
+      const co2Winners = winners(activeMetrics.map(m => m.co2GperKm));
       const rows = [
-        { label: STATE.mode === 'trip' ? 'Fuel Consumed (per trip)' : 'Theoretical Distance Reached', 
-          fmt: i => STATE.mode === 'trip' ? `${metrics[i].fuelConsumed.toFixed(2)} ${STATE.vehicles[i].f.unit}` : `${metrics[i].kmReached.toFixed(1)} km`,
-          bestIdx: STATE.mode === 'trip' ? getMinIdx(metrics.map(m=>m.fuelConsumed)) : getMaxIdx(metrics.map(m=>m.kmReached)) },
-        { label: `Total Fuel Expense (${STATE.mode === 'trip' ? trips + ' trips' : 'Fixed Budget'})`, 
-          fmt: i => `₹ ${metrics[i].totalCost.toFixed(2)}`,
-          bestIdx: getMinIdx(metrics.map(m=>m.totalCost)) },
-        { label: 'Cost Per Kilometer (CPK)', 
-          fmt: i => `₹ ${metrics[i].cpk.toFixed(2)} / km`,
-          bestIdx: getMinIdx(metrics.map(m=>m.cpk)) },
-        { label: 'Total Chemical Energy Released', 
-          fmt: i => `${metrics[i].totalEnergyMj.toFixed(1)} MJ`,
-          bestIdx: null },
-        { label: 'Total Carbon Dioxide Emitted (CO₂)', 
-          fmt: i => `${metrics[i].totalCo2Kg.toFixed(2)} kg`,
-          bestIdx: getMinIdx(metrics.map(m=>m.totalCo2Kg)) },
-        { label: 'Specific Carbon Footprint', 
-          fmt: i => `${metrics[i].co2GperKm.toFixed(1)} g CO₂/km`,
-          bestIdx: getMinIdx(metrics.map(m=>m.co2GperKm)) },
-        { label: 'Stoichiometric Air-Fuel Ratio (AFR)', 
-          fmt: i => `${STATE.vehicles[i].f.afr}:1 air/fuel`,
-          bestIdx: null }
+        { label: STATE.mode === 'trip' ? 'Fuel Consumed (per trip)' : 'Theoretical Distance Reached',
+          fmt: i => STATE.mode === 'trip' ? `${activeMetrics[i].fuelConsumed.toFixed(2)} ${activeVehicles[i].f.unit}` : `${activeMetrics[i].kmReached.toFixed(1)} km`,
+          best: STATE.mode === 'trip' ? [] : winners(activeMetrics.map(m => m.kmReached), 'max') },
+        { label: `Total Fuel Expense (${STATE.mode === 'trip' ? trips + (trips === 1 ? ' trip' : ' trips') : 'Fixed Budget'})`,
+          fmt: i => `₹${activeMetrics[i].totalCost.toFixed(2)}`, best: winners(activeMetrics.map(m => m.totalCost)) },
+        { label: 'Cost Per Kilometer (CPK)', fmt: i => `₹${activeMetrics[i].cpk.toFixed(2)}/km`, best: costWinners },
+        { label: 'Fuel Chemical Energy Input (LHV)', fmt: i => `${activeMetrics[i].totalEnergyMj.toFixed(2)} MJ`, best: [] },
+        { label: 'Total Carbon Dioxide Emitted (CO₂)', fmt: i => `${activeMetrics[i].totalCo2Kg.toFixed(2)} kg`, best: winners(activeMetrics.map(m => m.totalCo2Kg)) },
+        { label: 'Specific Carbon Footprint', fmt: i => `${activeMetrics[i].co2GperKm.toFixed(1)} g CO₂/km`, best: co2Winners },
+        { label: 'Stoichiometric Air–Fuel Ratio (AFR)', fmt: i => `${activeVehicles[i].f.afr}:1 (mass)`, best: [] }
       ];
-
-      rows.forEach(r => {
-        h += `<tr><td><strong>${r.label}</strong></td>`;
-        for (let i = 0; i < STATE.numVehicles; i++) {
-          const isBest = r.bestIdx === i;
-          h += `<td class="${isBest ? 'best-val' : ''}">${r.fmt(i)} ${isBest ? ' ★' : ''}</td>`;
+      let h = '<thead><tr><th>Engineering Metric</th>';
+      activeVehicles.forEach(v => { h += `<th>${v.name} <small>(${v.fuel})</small></th>`; });
+      h += '</tr></thead><tbody>';
+      rows.forEach(row => {
+        h += `<tr><td><strong>${row.label}</strong></td>`;
+        for (let i = 0; i < activeCount; i++) {
+          const isBest = row.best.includes(i);
+          h += `<td class="${isBest ? 'best-val' : ''}">${row.fmt(i)}${isBest ? ' ★' : ''}</td>`;
         }
-        h += `</tr>`;
+        h += '</tr>';
       });
-      h += `</tbody>`;
+      h += '</tbody>';
       $('#resTable').innerHTML = h;
-
-      const bestCpkIdx = getMinIdx(metrics.map(m=>m.cpk));
-      const bestCo2Idx = getMinIdx(metrics.map(m=>m.co2GperKm));
-      const vCpk = STATE.vehicles[bestCpkIdx];
-      const vCo2 = STATE.vehicles[bestCo2Idx];
-
-      let verdictText = `<strong>Analytical Verdict:</strong> For operational cost optimization, <strong>${vCpk.name}</strong> (${vCpk.fuel}) is the economic winner with the lowest Cost Per Kilometer (<strong>₹ ${metrics[bestCpkIdx].cpk.toFixed(2)}/km</strong>). `;
-      if (bestCo2Idx === bestCpkIdx) {
-        verdictText += `It simultaneously delivers the cleanest environmental profile, producing just <strong>${metrics[bestCo2Idx].co2GperKm.toFixed(1)} g CO₂/km</strong>.`;
+      let note = $('#resTable').nextElementSibling;
+      if (note && note.classList.contains('table-note')) note.remove();
+      $('#resTable').insertAdjacentHTML('afterend',
+        '<p class="table-note">Fuel chemical energy input is fuel consumed × lower heating value (LHV); it is not useful mechanical output. Displayed values are rounded, while calculations retain full precision.</p>');
+      let verdict = '<strong>Analytical Verdict:</strong> ';
+      if (activeCount === 1) {
+        verdict += `Single-vehicle X-Ray mode shows a baseline for <strong>${activeVehicles[0].name}</strong> (${activeVehicles[0].fuel}); no fleet winner is declared without a competitor. Modelled cost: <strong>₹${activeMetrics[0].cpk.toFixed(2)}/km</strong>; tailpipe CO₂ estimate: <strong>${activeMetrics[0].co2GperKm.toFixed(1)} g/km</strong>.`;
       } else {
-        verdictText += `However, from an environmental standpoint, <strong>${vCo2.name}</strong> (${vCo2.fuel}) exhibits the lowest greenhouse intensity at <strong>${metrics[bestCo2Idx].co2GperKm.toFixed(1)} g CO₂/km</strong>.`;
+        const describe = (indices, values, unit, digits) => {
+          const value = values[indices[0]];
+          const names = indices.map(i => `<strong>${activeVehicles[i].name}</strong> (${activeVehicles[i].fuel})`);
+          return `${indices.length > 1 ? 'Tie between ' : ''}${names.join(', ')} at <strong>${value.toFixed(digits)} ${unit}</strong>`;
+        };
+        verdict += `Lowest cost per kilometre: ${describe(costWinners, activeMetrics.map(m => m.cpk), '₹/km', 2)}. `;
+        verdict += `Lowest specific tailpipe CO₂: ${describe(co2Winners, activeMetrics.map(m => m.co2GperKm), 'g/km', 1)}.`;
       }
-      $('#verdictSummary').innerHTML = verdictText;
+      $('#verdictSummary').innerHTML = verdict;
     }
 
     function getMinIdx(arr) {
@@ -3162,39 +3173,44 @@
             <span>Calorific Value: <strong>${f.cv} MJ/${f.unit}</strong></span>
             <span>CO₂ Factor: <strong>${f.co2_factor} kg/${f.unit}</strong></span>
             <span>Stoich AFR: <strong>${f.afr}:1</strong></span>
-            <span>Brake Thermal Eff: <strong>${f.thermal_eff}%</strong></span>
+            <span>Brake Thermal Eff. (nominal): <strong>${f.thermal_eff}%</strong></span>
+            <span>Atomic H/C ratio: <strong>${f.hC}</strong></span>
+            <span>CO₂ per LHV energy: <strong>${(f.co2_factor / f.cv * 1000).toFixed(2)} g/MJ</strong></span>
           </div>
           <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px; line-height: 1.4;">${f.note}</p>
         `;
         container.appendChild(card);
       });
+      const footnote = document.createElement('p');
+      footnote.className = 'chem-method-note';
+      footnote.innerHTML = '<strong>Method note:</strong> LHV values are model reference inputs (liquid fuels per litre; CNG per kilogram). Balanced equations show pure O₂; listed AFR values are mass ratios (kg air/kg fuel), with dry-air composition approximated as 3.76 mol N₂ per mol O₂. CO₂ mass uses 44.01 g/mol, while elemental carbon uses 12.01 g/mol. E20 H/C is an approximate molar-surrogate value, not a measured commercial blend composition. Fuel prices are editable reference assumptions, not live pump prices.';
+      container.appendChild(footnote);
     }
 
     function renderVivaVoce() {
       const v0 = STATE.vehicles[0];
-      const m0 = STATE.metrics[0];
       const vivaList = $('#vivaList');
-      if (!v0 || !m0) return;
-
+      if (!v0 || !STATE.metrics[0]) return;
       vivaList.innerHTML = `
         <div class="viva-card">
-          <h4>Q1: Why does Internal Combustion Engine (ICE) Thermal Efficiency typically not exceed 35-40%?</h4>
-          <p>According to the <strong>Second Law of Thermodynamics</strong> and Carnot principles, a major portion of fuel energy is irrevocably rejected as thermal heat through exhaust gas sensible heat (~30%) and engine coolant (~30%). Friction, pumping, and incomplete combustion further reduce brake thermal efficiency (η_bth) to approximately <strong>${v0.f.thermal_eff}%</strong> for ${v0.fuel}.</p>
+          <h4>Q1: Why is practical IC-engine brake thermal efficiency lower than the ideal Carnot limit?</h4>
+          <p>The Carnot efficiency, η = 1 − T<sub>cold</sub>/T<sub>hot</sub>, is an ideal upper limit for a reversible engine between two thermal reservoirs, not a direct prediction of brake thermal efficiency. Real engines have finite-rate combustion, heat transfer to walls and coolant, exhaust enthalpy, pumping and friction losses, and some incomplete combustion. The displayed <strong>${v0.f.thermal_eff}%</strong> for ${v0.fuel} is a nominal model assumption, not a universal limit.</p>
         </div>
-
         <div class="viva-card">
           <h4>Q2: Why is raw mileage (km/L vs km/kg) invalid for comparing Petrol and CNG?</h4>
-          <p>Petrol is measured by volume (litres) whereas CNG is compressed gas dispensed by mass (kilograms). CNG has a far higher gravimetric energy density (<strong>${FUELS.CNG.cv} MJ/kg</strong>) than Petrol (<strong>${FUELS.Petrol.cv} MJ/L</strong>). Direct numerical mileage comparisons commit a dimensional unit mismatch; the true normalized comparative indicator is <strong>Cost Per Kilometer (CPK = Price / Mileage)</strong>.</p>
+          <p>Petrol is dispensed by volume and CNG by mass, so their raw mileage numbers have different dimensions. This model uses <strong>${FUELS.Petrol.cv} MJ/L</strong> for petrol and <strong>${FUELS.CNG.cv} MJ/kg</strong> for CNG. Fair comparisons can use cost per kilometre (₹/km), energy per kilometre (MJ/km), or tailpipe CO₂ per kilometre (g CO₂/km), with assumptions stated.</p>
         </div>
-
         <div class="viva-card">
-          <h4>Q3: What chemical mechanism makes E20 (20% Ethanol blend) environmentally significant?</h4>
-          <p>Ethanol (<code>C₂H₅OH</code>) contains bonded oxygen in its hydroxyl radical (-OH). When blended at 20%, it acts as an oxygenate, ensuring complete oxidation of carbon even in localized fuel-rich zones within the combustion chamber, suppressing Carbon Monoxide (CO) and unburned hydrocarbon (HC) emissions while elevating the octane rating (RON) to mitigate knocking.</p>
+          <h4>Q3: What chemical feature makes ethanol an oxygenated fuel?</h4>
+          <p>Ethanol (<code>C₂H₅OH</code>) contains a hydroxyl functional group (–OH), so oxygen is chemically bonded within the molecule. In a blend, ethanol can affect volatility, stoichiometric AFR and combustion behaviour; it may promote more complete oxidation under some conditions, but does not guarantee lower emissions in every engine. E20 denotes a nominal 20% ethanol blend by volume.</p>
         </div>
-
         <div class="viva-card">
-          <h4>Q4: Why does Methane (CNG) produce fewer CO₂ emissions per Megajoule of energy?</h4>
-          <p>Methane (<code>CH₄</code>) has the highest hydrogen-to-carbon ratio (H/C = 4:1) of any hydrocarbon. When combusted, a substantial portion of the reaction enthalpy originates from the formation of water vapor (<code>H₂O</code>) rather than <code>CO₂</code>, releasing only <strong>${(FUELS.CNG.co2_factor / FUELS.CNG.cv * 1000).toFixed(1)} g CO₂/MJ</strong> compared to ~67.5 g CO₂/MJ for diesel.</p>
+          <h4>Q4: Why does methane (CNG) produce less tailpipe CO₂ per unit of fuel energy than many liquid hydrocarbons?</h4>
+          <p>Methane (<code>CH₄</code>) has an atomic hydrogen-to-carbon ratio H/C = <strong>4</strong>. Its higher hydrogen content per carbon atom generally yields less CO₂ per unit of fuel energy when fully combusted. In this model, CNG is <strong>${(FUELS.CNG.co2_factor / FUELS.CNG.cv * 1000).toFixed(2)} g CO₂/MJ</strong>, compared with diesel at <strong>${(FUELS.Diesel.co2_factor / FUELS.Diesel.cv * 1000).toFixed(2)} g CO₂/MJ</strong>.</p>
+        </div>
+        <div class="viva-card">
+          <h4>Q5: How do Diesel and LPG differ in ignition and fuel handling?</h4>
+          <p>Conventional diesel engines use compression ignition: air is compressed and diesel is injected near the end of compression. Petrol and typical LPG spark-ignition engines use a metered air–fuel charge ignited by a spark plug. Diesel is a liquid hydrocarbon blend; automotive LPG is stored as a pressurized liquid propane/butane blend and dispensed in litres. Actual engine configurations vary.</p>
         </div>
       `;
     }
@@ -3331,6 +3347,7 @@
       let curIdx = speeds.indexOf(STATE.simSpeed);
       STATE.simSpeed = speeds[(curIdx + 1) % speeds.length];
       $('#btnSimSpeed').textContent = STATE.simSpeed + "x";
+      $('#btnSimSpeed').title = 'Simulation speed: ' + STATE.simSpeed + '×. Click to cycle speed.';
     };
 
     $('#btnToggleXray').onclick = () => {
@@ -3362,7 +3379,8 @@
     $('#themeBtn').onclick = () => {
       const isDark = !document.documentElement.getAttribute('data-theme') || document.documentElement.getAttribute('data-theme') === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      $('#themeLabel').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      $('#themeLabel').textContent = isDark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      $('#themeBtn').setAttribute('aria-pressed', String(!isDark));
       if (scene) {
         scene.background = new THREE.Color(isDark ? 0xd8e4ed : 0x080d14);
         scene.fog.color = scene.background;
@@ -3387,12 +3405,12 @@
       const m = readNumber('#qcMil');
       const p = readNumber('#qcPrice');
       $('#qcResCost').textContent = td !== null && td >= 0 && m !== null && m > 0 && p !== null && p >= 0
-        ? '₹ ' + ((td / m) * p).toFixed(2) : '—';
+        ? '₹' + ((td / m) * p).toFixed(2) : '—';
 
       const cp = readNumber('#qcCpkPrice');
       const cm = readNumber('#qcCpkMil');
       $('#qcResCpk').textContent = cp !== null && cp >= 0 && cm !== null && cm > 0
-        ? '₹ ' + (cp / cm).toFixed(2) + ' / km' : '—';
+        ? '₹' + (cp / cm).toFixed(2) + '/km' : '—';
 
       const fUsed = readNumber('#qcCvFuel');
       const cvVal = readNumber('#qcCvVal');
