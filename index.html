@@ -3431,7 +3431,7 @@
       STATE.cameraMode = e.target.value;
     };
 
-    const engineeringTabs = $('.tab-btn');
+    const engineeringTabs = $$('.tab-btn');
     function activateEngineeringTab(btn, moveFocus = false) {
       const targetId = btn.getAttribute('data-tab');
       engineeringTabs.forEach(tab => {
@@ -3440,7 +3440,7 @@
         tab.setAttribute('aria-selected', String(selected));
         tab.tabIndex = selected ? 0 : -1;
       });
-      $('.tab-pane').forEach(pane => pane.classList.toggle('active', pane.id === targetId));
+      $$('.tab-pane').forEach(pane => pane.classList.toggle('active', pane.id === targetId));
       if (moveFocus) btn.focus();
     }
     engineeringTabs.forEach((btn, index) => {
