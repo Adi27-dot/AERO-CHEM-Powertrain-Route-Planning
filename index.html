@@ -995,7 +995,7 @@
     <div class="telemetry-pills">
       <div class="pill"><span class="pill-dot"></span> Three.js WebGL (r128)</div>
       <div class="pill"><span class="pill-dot" style="background:var(--accent-cyan); box-shadow:0 0 8px var(--accent-cyan);"></span> Esri Online Maps • Regional Offline Cache</div>
-      <button class="theme-toggle-btn" id="themeBtn" type="button" aria-label="Toggle colour theme" title="Toggle Theme">
+      <button class="theme-toggle-btn" id="themeBtn" type="button" aria-label="Toggle colour theme; dark mode is active" aria-pressed="true" title="Toggle colour theme">
         <span id="themeLabel">Light Mode</span>
       </button>
     </div>
@@ -1061,13 +1061,13 @@
         </div>
       </div>
 
-      <button class="btn-plan-map" id="btnOpenMapPlanner" type="button">
+      <button class="btn-plan-map" id="btnOpenMapPlanner" type="button" title="Open the geographic route planner to choose origin and destination">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
         <span>Plan Distance on Real-World Map</span>
       </button>
 
       <!-- Action Button -->
-      <button class="btn-simulate" id="btnLaunchSim">
+      <button class="btn-simulate" id="btnLaunchSim" type="button" title="Initialize the selected fleet and start the 3D simulation">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <span>Initialize & Launch Simulation</span>
       </button>
@@ -1186,7 +1186,7 @@
               <span>Powertrain X-Ray: ACTIVE</span>
             </button>
             <button class="hud-btn" id="btnSimPause">Pause</button>
-            <button class="hud-btn" id="btnSimSpeed" title="Simulation speed: 1.0×. Click to cycle speed.">1.0x</button>
+            <button class="hud-btn" id="btnSimSpeed" type="button" title="Simulation speed: 1.0×. Click to cycle 1.0× → 1.5× → 2.0× → 0.5×.">1.0x</button>
           </div>
 
           <select class="telemetry-cam-select" id="camSelect" aria-label="Select viewport camera angle" title="Select Viewport Camera Angle">
@@ -1194,6 +1194,7 @@
             <option value="side">Cinematic Side Elevation</option>
             <option value="engine">Powertrain Macro (X-Ray)</option>
             <option value="drone">Overhead Drone Radar</option>
+            <option value="custom">Custom Orbit (drag to rotate)</option>
           </select>
         </div>
 
@@ -2189,6 +2190,11 @@
         if (!isDragging) return;
         const dx = e.clientX - prevX;
         prevX = e.clientX;
+        if (Math.abs(dx) > 1) {
+          STATE.cameraMode = 'custom';
+          const cameraSelect = $('#camSelect');
+          if (cameraSelect) cameraSelect.value = 'custom';
+        }
         targetRotY += dx * 0.005;
         targetRotY = clamp(targetRotY, -0.95, 0.95);
       });
@@ -2441,6 +2447,7 @@
           camera.position.set(centerX, 38, 1);
           camera.lookAt(centerX, 0, 0);
           break;
+        case 'custom':
         case 'chase':
         default:
           const dist = STATE.numVehicles === 4 ? 32 : (STATE.numVehicles === 2 ? 24 : 18);
@@ -3403,7 +3410,7 @@
       let curIdx = speeds.indexOf(STATE.simSpeed);
       STATE.simSpeed = speeds[(curIdx + 1) % speeds.length];
       $('#btnSimSpeed').textContent = STATE.simSpeed + "x";
-      $('#btnSimSpeed').title = 'Simulation speed: ' + STATE.simSpeed + '×. Click to cycle speed.';
+      $('#btnSimSpeed').title = 'Simulation speed: ' + STATE.simSpeed + '×. Click to cycle 1.0× → 1.5× → 2.0× → 0.5×.';
     };
 
     $('#btnToggleXray').onclick = () => {
@@ -3437,6 +3444,7 @@
       document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
       $('#themeLabel').textContent = isDark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
       $('#themeBtn').setAttribute('aria-pressed', String(!isDark));
+      $('#themeBtn').setAttribute('aria-label', 'Toggle colour theme; ' + (!isDark ? 'dark' : 'light') + ' mode is active');
       if (scene) {
         scene.background = new THREE.Color(isDark ? 0xd8e4ed : 0x080d14);
         scene.fog.color = scene.background;
