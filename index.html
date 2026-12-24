@@ -1012,10 +1012,10 @@
         <div class="section-title">Industry Benchmarks & Presets</div>
         <div class="preset-select-wrap">
           <select id="presetSelect" aria-label="Choose an industry benchmark preset">
-            <option value="dual_hatchback">Petrol vs CNG</option>
-            <option value="suv_vs_bike">Diesel SUV vs Petrol Bike</option>
+            <option value="dual_hatchback">Petrol Hatchback vs CNG Sedan</option>
+            <option value="suv_vs_bike">Diesel SUV vs Petrol Motorcycle</option>
             <option value="e20_flex">Petrol vs E20 Blend</option>
-            <option value="four_quad">4-Fleet Benchmark (Petrol, Diesel, CNG, LPG)</option>
+            <option value="four_quad">Four-Vehicle Fuel Benchmark (Petrol, CNG, Diesel, LPG)</option>
             <option value="custom">Custom Fleet Configuration</option>
           </select>
           <button class="btn-reset-fleet" id="btnResetFleet" type="button" title="Restore the original two-vehicle defaults">↺ Reset Fleet Defaults</button>
@@ -3258,20 +3258,30 @@
       $('#uPri' + k).textContent = '₹/' + u;
     }
 
+    function resetHiddenFleetSlots() {
+      $('#nameC').value = "Diesel CRDi SUV"; $('#typeC').value = "car"; $('#fuelC').value = "Diesel"; $('#milC').value = "15.5"; $('#priC').value = "92.0";
+      $('#nameD').value = "Sport Commuter"; $('#typeD').value = "bike"; $('#fuelD').value = "Petrol"; $('#milD').value = "38.0"; $('#priD').value = "104.0";
+      syncUnitLabels('C');
+      syncUnitLabels('D');
+    }
+
     function applyPreset(presetKey) {
       switch (presetKey) {
         case 'dual_hatchback':
           setFleetCount(2);
+          resetHiddenFleetSlots();
           $('#nameA').value = "Swift 1.2L DualJet"; $('#typeA').value = "car"; $('#fuelA').value = "Petrol"; $('#milA').value = "21.5"; $('#priA').value = "104.0";
           $('#nameB').value = "City 1.5L CNG"; $('#typeB').value = "car"; $('#fuelB').value = "CNG"; $('#milB').value = "27.5"; $('#priB').value = "76.0";
           break;
         case 'suv_vs_bike':
           setFleetCount(2);
+          resetHiddenFleetSlots();
           $('#nameA').value = "Harrier 2.0L Diesel"; $('#typeA').value = "car"; $('#fuelA').value = "Diesel"; $('#milA').value = "14.5"; $('#priA').value = "92.0";
           $('#nameB').value = "Pulsar 150 Commuter"; $('#typeB').value = "bike"; $('#fuelB').value = "Petrol"; $('#milB').value = "48.0"; $('#priB').value = "104.0";
           break;
         case 'e20_flex':
           setFleetCount(2);
+          resetHiddenFleetSlots();
           $('#nameA').value = "Pure Gasoline (E0)"; $('#typeA').value = "car"; $('#fuelA').value = "Petrol"; $('#milA').value = "19.0"; $('#priA').value = "104.0";
           $('#nameB').value = "Biofuel Blend (E20)"; $('#typeB').value = "car"; $('#fuelB').value = "E20"; $('#milB').value = "18.2"; $('#priB').value = "95.0";
           break;
