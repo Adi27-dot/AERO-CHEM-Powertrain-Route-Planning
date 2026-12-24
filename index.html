@@ -1325,18 +1325,18 @@
 
       <!-- Tabbed Engineering Deck -->
       <div>
-        <nav class="tabs-nav" role="tablist">
-          <button class="tab-btn active" data-tab="tab-evaluation">1. Performance Matrix & Verdict</button>
-          <button class="tab-btn" data-tab="tab-chemistry">2. Combustion Stoichiometry</button>
-          <button class="tab-btn" data-tab="tab-viva">3. Academic Viva Voce Defense</button>
-          <button class="tab-btn" data-tab="tab-calculators">4. Engineering Calculators</button>
-          <button class="tab-btn" data-tab="tab-futurescope">5. Future Scope & Roadmap</button>
+        <nav class="tabs-nav" role="tablist" aria-label="Engineering sections">
+          <button class="tab-btn active" id="tabbtn-evaluation" type="button" role="tab" aria-controls="tab-evaluation" aria-selected="true" tabindex="0" data-tab="tab-evaluation">1. Performance Matrix & Verdict</button>
+          <button class="tab-btn" id="tabbtn-chemistry" type="button" role="tab" aria-controls="tab-chemistry" aria-selected="false" tabindex="-1" data-tab="tab-chemistry">2. Combustion Stoichiometry</button>
+          <button class="tab-btn" id="tabbtn-viva" type="button" role="tab" aria-controls="tab-viva" aria-selected="false" tabindex="-1" data-tab="tab-viva">3. Academic Viva Voce Defense</button>
+          <button class="tab-btn" id="tabbtn-calculators" type="button" role="tab" aria-controls="tab-calculators" aria-selected="false" tabindex="-1" data-tab="tab-calculators">4. Engineering Calculators</button>
+          <button class="tab-btn" id="tabbtn-futurescope" type="button" role="tab" aria-controls="tab-futurescope" aria-selected="false" tabindex="-1" data-tab="tab-futurescope">5. Future Scope & Roadmap</button>
         </nav>
 
         <div class="tab-content">
 
           <!-- Tab 1: Comprehensive Results & Verdict -->
-          <div class="tab-pane active" id="tab-evaluation">
+          <div class="tab-pane active" id="tab-evaluation" role="tabpanel" aria-labelledby="tabbtn-evaluation" tabindex="0">
             <div class="table-responsive">
               <table class="engineering-table" id="resTable">
                 <!-- Injected via JavaScript -->
@@ -1348,21 +1348,21 @@
           </div>
 
           <!-- Tab 2: Combustion Chemistry & Thermodynamics -->
-          <div class="tab-pane" id="tab-chemistry">
+          <div class="tab-pane" id="tab-chemistry" role="tabpanel" aria-labelledby="tabbtn-chemistry" tabindex="0">
             <div class="chem-grid" id="chemCardsGrid">
               <!-- Injected via JavaScript -->
             </div>
           </div>
 
           <!-- Tab 3: Academic Viva Voce Preparation -->
-          <div class="tab-pane" id="tab-viva">
+          <div class="tab-pane" id="tab-viva" role="tabpanel" aria-labelledby="tabbtn-viva" tabindex="0">
             <div class="viva-list" id="vivaList">
               <!-- Injected dynamically based on simulation inputs -->
             </div>
           </div>
 
           <!-- Tab 4: Standalone Engineering Calculators -->
-          <div class="tab-pane" id="tab-calculators">
+          <div class="tab-pane" id="tab-calculators" role="tabpanel" aria-labelledby="tabbtn-calculators" tabindex="0">
             <div class="input-field" style="max-width:320px; margin-bottom:12px;">
               <label for="qcVehicle">Active Vehicle for Calculators</label>
               <select id="qcVehicle" style="width:100%; background:var(--bg-surface-elevated); color:var(--text-main); border:1px solid var(--border-subtle); padding:8px; border-radius:var(--radius-sm);">
@@ -1400,7 +1400,7 @@
           </div>
 
           <!-- Tab 5: Future Scope of this Project -->
-          <div class="tab-pane" id="tab-futurescope">
+          <div class="tab-pane" id="tab-futurescope" role="tabpanel" aria-labelledby="tabbtn-futurescope" tabindex="0">
             <div class="scope-grid">
               
               <div class="scope-card" style="--card-accent: var(--accent-cyan);">
@@ -3431,13 +3431,29 @@
       STATE.cameraMode = e.target.value;
     };
 
-    $$('.tab-btn').forEach(btn => {
-      btn.onclick = () => {
-        $$('.tab-btn').forEach(b => b.classList.remove('active'));
-        $$('.tab-pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        const targetId = btn.getAttribute('data-tab');
-        $('#' + targetId).classList.add('active');
+    const engineeringTabs = $('.tab-btn');
+    function activateEngineeringTab(btn, moveFocus = false) {
+      const targetId = btn.getAttribute('data-tab');
+      engineeringTabs.forEach(tab => {
+        const selected = tab === btn;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      $('.tab-pane').forEach(pane => pane.classList.toggle('active', pane.id === targetId));
+      if (moveFocus) btn.focus();
+    }
+    engineeringTabs.forEach((btn, index) => {
+      btn.onclick = () => activateEngineeringTab(btn);
+      btn.onkeydown = event => {
+        let nextIndex = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % engineeringTabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + engineeringTabs.length) % engineeringTabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = engineeringTabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateEngineeringTab(engineeringTabs[nextIndex], true);
       };
     });
 
