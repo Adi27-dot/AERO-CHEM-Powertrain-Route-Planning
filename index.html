@@ -3117,7 +3117,7 @@
         card.id = 'hudCard' + i;
         card.innerHTML = `
           <div class="tele-card-title">
-            <span>${v ? v.name : 'Vehicle ' + k} (${v ? v.fuel : ''})</span>
+            <span>${escapeHtml(v ? v.name : 'Vehicle ' + k)} (${v ? escapeHtml(v.fuel) : ''})</span>
             <span class="val-cost" style="font-family: var(--font-mono);">₹0.00</span>
           </div>
           <div class="tele-metrics">
@@ -3159,7 +3159,7 @@
         { label: 'Stoichiometric Air–Fuel Ratio (AFR)', fmt: i => `${activeVehicles[i].f.afr}:1 (mass)`, best: [] }
       ];
       let h = '<thead><tr><th>Engineering Metric</th>';
-      activeVehicles.forEach(v => { h += `<th>${v.name} <small>(${v.fuel})</small></th>`; });
+      activeVehicles.forEach(v => { h += `<th>${escapeHtml(v.name)} <small>(${escapeHtml(v.fuel)})</small></th>`; });
       h += '</tr></thead><tbody>';
       rows.forEach(row => {
         h += `<tr><td><strong>${row.label}</strong></td>`;
@@ -3177,11 +3177,11 @@
         '<p class="table-note">Fuel chemical energy input is fuel consumed × lower heating value (LHV); it is not useful mechanical output. Displayed values are rounded, while calculations retain full precision.</p>');
       let verdict = '<strong>Analytical Verdict:</strong> ';
       if (activeCount === 1) {
-        verdict += `Single-vehicle X-Ray mode shows a baseline for <strong>${activeVehicles[0].name}</strong> (${activeVehicles[0].fuel}); no fleet winner is declared without a competitor. Modelled cost: <strong>₹${activeMetrics[0].cpk.toFixed(2)}/km</strong>; tailpipe CO₂ estimate: <strong>${activeMetrics[0].co2GperKm.toFixed(1)} g/km</strong>.`;
+        verdict += `Single-vehicle X-Ray mode shows a baseline for <strong>${escapeHtml(activeVehicles[0].name)}</strong> (${escapeHtml(activeVehicles[0].fuel)}); no fleet winner is declared without a competitor. Modelled cost: <strong>₹${activeMetrics[0].cpk.toFixed(2)}/km</strong>; tailpipe CO₂ estimate: <strong>${activeMetrics[0].co2GperKm.toFixed(1)} g/km</strong>.`;
       } else {
         const describe = (indices, values, unit, digits) => {
           const value = values[indices[0]];
-          const names = indices.map(i => `<strong>${activeVehicles[i].name}</strong> (${activeVehicles[i].fuel})`);
+          const names = indices.map(i => `<strong>${escapeHtml(activeVehicles[i].name)}</strong> (${escapeHtml(activeVehicles[i].fuel)})`);
           return `${indices.length > 1 ? 'Tie between ' : ''}${names.join(', ')} at <strong>${value.toFixed(digits)} ${unit}</strong>`;
         };
         verdict += `Lowest cost per kilometre: ${describe(costWinners, activeMetrics.map(m => m.cpk), '₹/km', 2)}. `;
@@ -3462,7 +3462,7 @@
       const select = $('#qcVehicle');
       const previous = Number(select.value) || 0;
       select.innerHTML = STATE.vehicles.map((v, i) =>
-        `<option value="${i}">${v.name} — ${v.fuel}</option>`).join('');
+        `<option value="${i}">${escapeHtml(v.name)} — ${escapeHtml(v.fuel)}</option>`).join('');
       select.value = String(Math.min(previous, Math.max(0, STATE.vehicles.length - 1)));
       syncQuickCalcVehicleInputs();
     }
