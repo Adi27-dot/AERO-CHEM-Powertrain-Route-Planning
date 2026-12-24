@@ -152,13 +152,20 @@ For the detailed architecture, project scope, limitations and validation notes, 
 
 </div>
 
+## 📖 Reference Basis
+
+- [IPCC 2006 Guidelines, Volume 2, Chapter 3 — Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf): road-transport default CO₂ emission factors in Table 3.2.1. The application converts the energy-based factors to fuel-unit factors using its stated LHV assumptions.
+- [Investigation on Blending Effects of Gasoline Fuel with Ethanol (E20) and Other Oxygenates](https://www.mdpi.com/1996-1073/12/10/1845): representative E20 density, LHV and stoichiometric air–fuel ratio values.
+
+These references provide model inputs, not a claim that every retail fuel or vehicle has identical properties.
+
 ## 🔬 Calculation & Chemistry Notes
 
 The performance matrix distinguishes fuel quantity units (litres for liquid fuels and kilograms for CNG); it does not rank unlike mass and volume quantities as a single winner. Cost-per-kilometre and specific tailpipe CO₂ comparisons are evaluated independently, with ties shown when values are equal. Single-vehicle X-Ray mode presents a baseline rather than declaring a fleet winner.
 
-Fuel chemical energy input is estimated as fuel consumed multiplied by the configured lower heating value (LHV). This is an input-energy estimate, not measured useful mechanical output. Fuel-property values, thermal-efficiency figures and default pump prices are editable/reference assumptions; CO₂ values are model estimates rather than certified emissions measurements.
+Fuel chemical energy input is estimated as fuel consumed multiplied by the configured lower heating value (LHV). This is an input-energy estimate, not measured useful mechanical output. Petrol, diesel, LPG and CNG tailpipe CO₂ factors are based on the IPCC 2006 road-transport default factors (Table 3.2.1), converted from kg/TJ to the configured fuel unit using the selected LHV. E20 uses a representative published LHV and stoichiometric AFR; its total tailpipe CO₂ estimate includes ethanol-derived biogenic carbon, which is reported separately from fossil CO₂ in GHG inventories. Fuel properties vary by composition and supply; thermal-efficiency figures and default pump prices remain illustrative assumptions. These outputs are educational estimates, not certified emissions measurements.
 
-The chemistry cards show model-derived CO₂ intensity per unit of LHV energy and atomic H/C ratios. E20 is described as a nominal 20% v/v ethanol–petrol blend; its displayed balanced reaction is a simplified molar surrogate, not a recipe for commercial volume blending. Stoichiometric AFR figures are mass ratios, while reaction equations show pure oxygen for balancing.
+The chemistry cards show model-derived tailpipe CO₂ intensity per unit of LHV energy and atomic H/C ratios. E20 is described as a nominal 20% v/v ethanol–petrol blend; its displayed balanced reaction is a simplified molar surrogate, not a recipe for commercial volume blending. Its representative LHV (30.6 MJ/L) and stoichiometric AFR (13.3:1) are literature-based values and vary with base gasoline and blend specification. Stoichiometric AFR figures are mass ratios, while reaction equations show pure oxygen for balancing. The E20 tailpipe CO₂ estimate includes biogenic ethanol carbon; this should not be interpreted as fossil-only inventory CO₂.
 
 Route initialization synchronizes the trip-distance input with the map planner's estimated distance. The route remains a straight-line Haversine estimate with an empirical circuity multiplier, not road-network navigation. Telemetry remains simulated; flow-rate displays convert the model's per-second fuel use into mL/s for liquid fuels or g/s for CNG.
 
