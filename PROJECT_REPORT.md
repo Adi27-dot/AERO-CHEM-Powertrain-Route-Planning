@@ -117,14 +117,26 @@ A local server is recommended instead of opening the HTML file directly, because
 - Search results and place coordinates in the embedded gazetteer are a curated sample, not a complete authoritative geographic database.
 - Browser, screen-size and graphics-hardware differences may affect rendering and performance.
 
-## 7. Reference basis
+## 7. Calculation model, units and validation safeguards
+
+The fleet comparison uses each active vehicle's configured mileage and fuel price. For trip mode, fuel consumed is estimated as distance divided by mileage; trip cost is fuel consumed multiplied by the fuel price. For budget mode, the estimated distance is the budget divided by cost per kilometre, where cost per kilometre is fuel price divided by mileage. Monthly trip count scales trip-mode totals for cost, tailpipe CO₂ and fuel chemical energy input.
+
+Fuel quantities and price units remain fuel-specific: liquid fuels are represented in litres (L and ₹/L), while CNG is represented in kilograms (kg and ₹/kg). Fuel chemical energy input is fuel quantity multiplied by the configured lower heating value (MJ/L or MJ/kg). Estimated tailpipe CO₂ is fuel quantity multiplied by the configured fuel-unit emission factor (kg/L or kg/kg). Specific CO₂ intensity is reported per kilometre. These are model calculations based on configured inputs, not measured vehicle performance.
+
+The standalone calculators read the selected active fleet vehicle's fuel unit and LHV. Mileage, operating cost, cost per kilometre and energy therefore retain consistent units when switching between liquid fuels and CNG. Invalid or non-finite fleet inputs are replaced with safe defaults, and budget-mode distance calculation guards against division by zero.
+
+The map's route fuel matrix is a separate illustrative comparison. It uses fixed reference mileage values and each fuel's configured default price; it does not use the editable fleet's mileage or price. The route matrix's CO₂ values are estimated tailpipe totals. The route planner itself remains an approximate geographic estimate, not road-network navigation.
+
+The 3D camera includes preset views and a Custom Orbit interaction. Vehicle telemetry remains simulated. Interface controls include accessible labels and state announcements for key theme and simulation controls; this does not replace a dedicated screen-reader and keyboard-only audit.
+
+## 8. Reference basis
 
 - [IPCC 2006 Guidelines, Volume 2, Chapter 3 — Mobile Combustion](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_3_Ch3_Mobile_Combustion.pdf), especially Table 3.2.1 for road-transport default CO₂ emission factors.
 - [Investigation on Blending Effects of Gasoline Fuel with Ethanol and Other Oxygenates](https://www.mdpi.com/1996-1073/12/10/1845), which reports representative E20 density, LHV and stoichiometric air–fuel ratio values.
 
 The reference values are not universal fuel specifications. For formal engineering or GHG reporting, use current country-specific fuel data and the methodology required by the relevant standard.
 
-## 8. Recommended validation before a formal demonstration
+## 9. Recommended validation before a formal demonstration
 
 - Test the 3D scene, camera controls, fleet presets, pause/resume and replay in the target browser.
 - Test each map layer with and without internet connectivity.
@@ -137,6 +149,6 @@ The reference values are not universal fuel specifications. For formal engineeri
 
 **Verification scope:** this report is based on a static review of repository files and code. It does not claim that every interaction has been tested on physical devices or across all browsers.
 
-## 9. Project conclusion
+## 10. Project conclusion
 
 AERO-CHEM is an interdisciplinary educational prototype connecting automotive visualization, engineering chemistry, fuel-cost analysis and basic geographic calculations. Its main value is demonstrating how these subjects can be integrated into a single interactive web application while making the assumptions and limitations of its simulations clear.
